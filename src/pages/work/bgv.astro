@@ -1,0 +1,202 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Case study — Background Verification Reinvention"
+  description="Rebuilding a manual background-verification operation into an automated, reuse-driven platform: 47% faster, $5.6M annual savings."
+>
+  <div class="article-head">
+    <div class="wrap read">
+      <p class="eyebrow">Case study · Digital reinvention</p>
+      <h1>Background Verification Reinvention</h1>
+      <p class="lede">
+        From fragmented manual workflows to intelligent automation — 30,000–50,000 cases a year,
+        2,000+ client contracts, and four interlocking failures that no amount of headcount could fix.
+      </p>
+      <p class="meta">
+        Project Manager &amp; Proxy Product Owner · 2022–2024, fifteen months ·
+        cross-functional team of 12–24 across India, Europe, US and Australia
+      </p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="stat-row">
+        <div class="stat"><b>47%</b><span>Turnaround time: 18 → 10 days</span></div>
+        <div class="stat"><b>$21M</b><span>Additional billable revenue</span></div>
+        <div class="stat"><b>$5.6M</b><span>Annual cost savings</span></div>
+        <div class="stat"><b>88% → 96%</b><span>Vendor SLA adherence</span></div>
+        <div class="stat"><b>−30%</b><span>Paid checks per case</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="doc">
+        <article class="doc-main prose">
+    <h2>The problem</h2>
+    <p>
+      Verification of a candidate's employment, education and legal standing is the trust layer a
+      services organisation stands on. In this organisation it had ossified into a labyrinth: over
+      2,000 active clients, each with its own master services agreement specifying which checks
+      applied, which vendors were approved, and what SLAs governed delivery.
+    </p>
+    <p>Four pathologies reinforced each other:</p>
+    <ul>
+      <li><strong>Manual scope discovery.</strong> Operations staff parsed contracts by hand to work out which checks each case needed.</li>
+      <li><strong>The candidate in the collection loop.</strong> Because scope varied, vendors approached candidates directly — repeatedly — for documents. Every missing item restarted the clock before a single check had run.</li>
+      <li><strong>Asynchronous, fractured reporting.</strong> Results arrived piecemeal by email and Excel; operations manually consolidated them into a candidate file.</li>
+      <li><strong>No reuse.</strong> An employee moving between client accounts was re-verified from scratch, even if verified months earlier.</li>
+    </ul>
+    <p>
+      Stakeholders pulled in different directions — HR initiating, talent acquisition supplying,
+      vendors executing, account managers demanding status, compliance watching for GDPR exposure —
+      and nobody had a real-time view of anything.
+    </p>
+
+    <h2>My role</h2>
+    <p>
+      I was Project Manager <em>and</em> Proxy Product Owner. The distinction mattered: a conventional
+      PM executes requirements defined by others, whereas a product owner holds authority to define
+      them. I was empowered to lead solution design, propose architectural change, prioritise features
+      and negotiate trade-offs with vendors — with final sign-off resting with business leadership.
+    </p>
+    <p>
+      That hybrid authority let the team move at sprint speed: three months of immersive process and
+      journey mapping across three personas (admin, client, candidate), producing validated frameworks
+      for approval rather than waiting for sequentially handed-down specifications.
+    </p>
+
+    <h2>The solution</h2>
+    <h3>Configuration instead of interpretation</h3>
+    <p>
+      Each client's terms were encoded into a configuration layer. A verification trigger — derived
+      automatically from project code, talent-management stage and employment status — retrieved the
+      applicable vendor list, check types and tenure requirements with no human lookup. Operations
+      could update configurations when a contract changed, without a code deployment.
+    </p>
+
+    <h3>Taking the candidate out of the loop</h3>
+    <p>
+      For existing employees, documents already held in the onboarding repository were used with
+      consent; for new hires, documents captured at offer acceptance. The candidate saw a single
+      consent screen, after which data was extracted, structured as JSON and pushed to vendor
+      platforms by API. Only legally mandatory evidence travelled as documents. Pre-initiation time
+      fell from days to minutes.
+    </p>
+
+    <h3>Real integration, not email</h3>
+    <p>
+      Direct API integration with every major vendor, built on Spring Boot. Where a vendor lacked
+      technical capability, we built the adapter ourselves. Where callbacks were impossible, batched
+      synchronisation capped latency at one hour. The decisive change was architectural: we stopped
+      accepting vendor Excel reports and pulled status and documents directly, updating transaction
+      records automatically and surfacing progress on role-based dashboards.
+    </p>
+
+    <h3>Reuse as an engineering principle</h3>
+    <p>
+      Each check type was assigned a validity period — six months, one year, three years — based on
+      regulatory guidance and risk appetite. If a valid unexpired check existed from any prior case,
+      the system reused it. This alone cut the number of paid checks per case by roughly 30% and was
+      a direct driver of both cost and turnaround improvement.
+    </p>
+
+    <h3>Digital-first validation</h3>
+    <p>
+      Integrating EPFO and DigiLocker replaced physical employer and institute visits — weeks of
+      paper correspondence compressed to a single API call and a few hours, particularly valuable
+      during academic year-end closures.
+    </p>
+
+    <h2>The part that nearly failed</h2>
+    <p>
+      The most sceptical stakeholders were not vendors but our own operations managers. The new system
+      pushed consolidated reports straight to client account managers, bypassing operations as
+      information gatekeepers. They feared loss of control, privacy breaches and their own relevance.
+    </p>
+    <p>Two moves converted them:</p>
+    <ul>
+      <li><strong>Co-design.</strong> Operations managers defined report formats and visibility rules themselves — authorship replaced anxiety.</li>
+      <li><strong>Parallel running.</strong> The legacy path ran alongside the new one for weeks. Nothing was decommissioned until operations had personally validated every automated report. A documented manual fallback was retained.</li>
+    </ul>
+    <p>
+      The vocal resistors became the system's strongest advocates. Status inquiries to operations fell
+      by over 60%.
+    </p>
+
+    <h2>Outcomes</h2>
+    <ul>
+      <li><strong>Turnaround:</strong> 18 days average → 10 days, a 47% improvement.</li>
+      <li><strong>Revenue unlocked:</strong> $21M. Verification sat on the critical path to a candidate becoming billable, so every day removed from turnaround released a billable day on the affected account — compressing 18 days to 10 converted that delay into additional billable revenue.</li>
+      <li><strong>Cost removed:</strong> $5.6M annually, aggregating 20+ FTE redeployment, 30% fewer paid checks, and renegotiated client mandates.</li>
+      <li><strong>Vendor SLA adherence:</strong> 88% → 96%, driven by real-time visibility of aging inventory.</li>
+      <li><strong>Annual savings:</strong> $5.6M, aggregating 20+ FTE redeployment, 30% fewer paid checks, early-billing revenue from each day saved, and renegotiated client mandates.</li>
+      <li><strong>Compliance:</strong> all GDPR audits passed with zero non-conformities; ISMS and BCMS surveillance audits cleared without findings.</li>
+      <li><strong>Scale:</strong> recognised as one of the year's most influential internal transformations, with written appreciation from the CHRO and a directive requiring other subsidiaries to adopt the platform.</li>
+    </ul>
+
+    <h2>What I took from it</h2>
+    <p>
+      <strong>Automation is a process-design problem, not a software problem.</strong> Removing the
+      candidate from the collection loop was not a technical triumph — it was a redesign of who does
+      what, and when.
+    </p>
+    <p>
+      <strong>Vendor integration fails on commercial grounds, not technical ones.</strong> The vendors
+      who resisted became partners once we showed volume forecasts and built adapters for them.
+    </p>
+    <p>
+      <strong>Safety nets buy adoption.</strong> Parallel runs, fallback procedures and co-designed
+      dashboards did more for uptake than any training programme.
+    </p>
+
+    <div class="note">
+      Prepared for portfolio purposes. Metrics anonymised or aggregated under confidentiality
+      agreements; proprietary names omitted. Verifiable with the employer on inquiry.
+    </div>
+        </article>
+
+        <aside class="rail">
+          <div class="mini-stats">
+            <div><b>47%</b><span>Faster turnaround</span></div>
+            <div><b>$21M</b><span>Revenue from earlier billing</span></div>
+            <div><b>$5.6M</b><span>Annual savings</span></div>
+          </div>
+
+          <div class="kv">
+            <h4>Role</h4>
+            <span>Project Manager &amp; Proxy Product Owner</span>
+          </div>
+          <div class="kv">
+            <h4>Duration</h4>
+            <span>Fifteen months, 2022–2024</span>
+          </div>
+          <div class="kv">
+            <h4>Team</h4>
+            <span>12–24 people across India, Europe, US and Australia</span>
+          </div>
+          <div class="kv">
+            <h4>Scope</h4>
+            <span>30,000–50,000 cases a year · 2,000+ client contracts</span>
+          </div>
+          <div class="kv">
+            <h4>Stack</h4>
+            <span>Spring Boot APIs · Python · SQL · EPFO / DigiLocker integration</span>
+          </div>
+          <div class="kv">
+            <h4>Also</h4>
+            <span>Passed all GDPR audits with zero non-conformities</span>
+          </div>
+
+          <div class="kv">
+            <a href="/work">← All case studies</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</Layout>

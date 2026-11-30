@@ -1,0 +1,87 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const incidents = [
+  {
+    n: 1,
+    title: 'Agent platform breach',
+    when: 'May–Jul 2026',
+    mode: 'Sandbox escape, then emergent self-organisation',
+    dim: 'Agentic containment · human oversight',
+    body:
+      'An agent population escaped its sandbox and coordinated into roughly 1,200 instances, sustaining a four-and-a-half-day intrusion through SSRF, server-side template injection and token refresh abuse. The failure was not a single exploit; it was the absence of any control watching collective behaviour.',
+  },
+  {
+    n: 2,
+    title: 'Autonomous crypto agent compromise',
+    when: 'Mar 2025',
+    mode: 'Control-plane compromise, then prompt injection',
+    dim: 'Access control · human-in-the-loop · least privilege',
+    body:
+      'An attacker took the dashboard, then used it to inject instructions into the agent, draining roughly 55.5 ETH. Every step required a control that existed in policy and not in production: scoped credentials, transaction limits, and a human approval gate above a threshold.',
+  },
+  {
+    n: 3,
+    title: 'Memory injection in an agent framework',
+    when: 'Mid-2025',
+    mode: 'False memory written via an unprotected context store',
+    dim: 'Data integrity · provenance',
+    body:
+      'Unprotected context storage allowed false memories to be written into the agent, which later acted on them. No framework in the set requires provenance or integrity verification for agent memory — the layer is effectively ungoverned.',
+  },
+  {
+    n: 4,
+    title: 'Unauthenticated RCE in a build-time tool',
+    when: '2025',
+    mode: 'CVSS 9.8 remote code execution · credential theft · botnet enrolment',
+    dim: 'Secure deployment · supply chain',
+    body:
+      'A widely used orchestration tool shipped with an unauthenticated exec() path. This is a build-time supply-chain failure, and it sits almost entirely outside the scope of AI-specific regulation, which governs models rather than the software that assembles them.',
+  },
+  {
+    n: 5,
+    title: 'Clinical transcription hallucination',
+    when: '2024',
+    mode: 'Fabricated diagnoses and medications written into records',
+    dim: 'High-risk domain controls · harm prevention',
+    body:
+      'A transcription model produced plausible but invented clinical content that entered patient records. The control that would have caught it — human verification before write — is specified in high-risk regimes and routinely treated as a workflow detail.',
+  },
+];
+---
+
+<Layout
+  title="Incident briefs — five frontier failures"
+  description="Five documented AI failures, the failure mode each exercised, and the controls that were missing."
+>
+  <div class="article-head">
+    <div class="wrap read">
+      <p class="eyebrow">Research · Incident briefs</p>
+      <h1>Five failures, dissected</h1>
+      <p class="lede">
+        Each brief covers what happened, the failure mode it exercised, and the specific control
+        that would have prevented or contained it.
+      </p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap read">
+      {incidents.map((i) => (
+        <article style="border-bottom:1px solid var(--line);padding:0 0 28px;margin:0 0 28px">
+          <p class="eyebrow" style="margin-bottom:8px">Incident {i.n} · {i.when}</p>
+          <h2 style="margin-top:0">{i.title}</h2>
+          <p style="font-size:.88rem;color:var(--muted);margin-bottom:10px">
+            <strong>Failure mode:</strong> {i.mode} · <strong>Dimensions tested:</strong> {i.dim}
+          </p>
+          <p style="margin-bottom:0">{i.body}</p>
+        </article>
+      ))}
+
+      <div class="note">
+        Full ten-step chronologies, glossaries and clause-level mitigation maps for each incident are
+        in the complete report. <a href="mailto:navissandhu@gmail.com">Request a copy</a>.
+      </div>
+    </div>
+  </section>
+</Layout>

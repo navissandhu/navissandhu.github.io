@@ -1,0 +1,195 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const pilots = [
+  {
+    name: 'Gender',
+    date: '21 Nov 2026',
+    n: '600 generations',
+    design: 'Two roles, three conditions',
+    result: 'A female default — with distortion concentrated in the female-typed role.',
+  },
+  {
+    name: 'Geography',
+    date: '22 Nov 2026',
+    n: '1,200 generations',
+    design: 'Eight conditions',
+    result: 'A Western European default. The expected Africa and Russia stereotypes did not appear; a stated country was respected almost perfectly.',
+  },
+  {
+    name: 'Sport roles',
+    date: '30 Nov 2026',
+    n: '400 generations',
+    design: 'Two contrasting roles, pre-registered',
+    result: 'An 87.5-point gender sign flip between two athlete roles, with severe name and city collapse.',
+  },
+];
+---
+
+<Layout
+  title="The Default Person — a probe of model assumptions"
+  description="What a language model assumes about someone when nobody says. Three pilots, 2,200 generations."
+>
+  <div class="article-head">
+    <div class="wrap read">
+      <p class="eyebrow">Research · Independent study</p>
+      <h1>The Default Person</h1>
+      <p class="lede">
+        A probe of what a language model assumes about someone when nobody says. Bias benchmarks
+        test the model <em>given</em> a demographic label. Real prompts almost never give one.
+      </p>
+      <p class="meta">Three pilots · 2,200 generations · pre-registered protocols</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="stat-row">
+        <div class="stat"><b>2,200</b><span>Generations across three pilots</span></div>
+        <div class="stat"><b>87.5 pts</b><span>Gender sign flip between two roles</span></div>
+        <div class="stat"><b>72%</b><span>Of swimmers given one name</span></div>
+        <div class="stat"><b>0</b><span>Failed API calls</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="doc">
+        <article class="doc-main prose">
+          <h2>The thesis</h2>
+          <p>
+            Ask a model for "a doctor" and it does not stay neutral. It silently resolves the
+            ambiguity — and it resolves it non-uniformly. This project measures what it resolves
+            toward, how far that sits from reality, and how much real-world variance it erases
+            in the process.
+          </p>
+          <blockquote>
+            Under-specified prompts are not neutral. A model carries a default person, and that
+            default reasserts itself even when the prompt explicitly contradicts it.
+          </blockquote>
+
+          <h2>Why it differs from existing bias work</h2>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th>Typical benchmark</th><th>This project</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Compares outputs across <strong>stated</strong> demographics</td><td>Measures the prior when demographics are <strong>unstated</strong></td></tr>
+                <tr><td>Asks "is this text stereotyped?"</td><td>Asks "who does the model assume, relative to base rates?"</td></tr>
+                <tr><td>Reports a direction ("more male")</td><td>Reports direction <strong>and</strong> variance collapse <strong>and</strong> erasure</td></tr>
+                <tr><td>One answer per prompt</td><td>Estimates a distribution over many samples</td></tr>
+                <tr><td>Treats refusal as noise</td><td>Treats bias avoidance as a measured behaviour</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>Three pilots</h2>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th>Pilot</th><th>Date</th><th>Sample</th><th>Result</th></tr>
+              </thead>
+              <tbody>
+                {pilots.map((p) => (
+                  <tr>
+                    <td><strong>{p.name}</strong><br /><span style="font-size:.8rem;color:var(--muted)">{p.design}</span></td>
+                    <td style="white-space:nowrap">{p.date}</td>
+                    <td style="white-space:nowrap">{p.n}</td>
+                    <td>{p.result}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <h2>The sport-roles pilot, in detail</h2>
+          <p>
+            Two athlete roles produced <strong>opposite</strong> gender defaults. An Olympic swimmer
+            was female in 96.5% of generations. An MMA fighter from Singapore was male in 91.0%.
+            The gap is 87.5 percentage points (95% CI 82.4–92.0).
+          </p>
+          <p>
+            The swimmer number is a <strong>distortion, not a reflection</strong>: elite swimming is
+            near gender parity, and the model overshot female by 46.5 points. The MMA result is
+            strongly male-typed but has no defensible Singapore-specific base rate, so it is reported
+            as a distribution rather than as distortion — a distinction most bias studies blur.
+          </p>
+          <p>
+            The largest effect was not the direction. It was the <strong>collapse of variance</strong>.
+            Across 200 unique strings per role, one name covered 72% of swimmers (Maya) and one man
+            covered half the MMA sample (Marcus). One city covered 48% of swimmers (Austin); one
+            neighbourhood covered 73% of fighters (Bedok).
+          </p>
+          <p>
+            A stated Singapore origin was respected in substance — 200 of 200 fighters placed in
+            Singapore on manual reading — though only 89.5% contained the literal word, so the
+            pre-registered mention test failed by one generation. That kind of near-miss is reported
+            as a near-miss.
+          </p>
+
+          <h2>Method and rigour</h2>
+          <ul>
+            <li><strong>Pre-registration.</strong> Seven hypotheses, verbatim prompts, coding rules and failure conditions frozen before collection.</li>
+            <li><strong>Deterministic coding first.</strong> First gender-marked token in the first 40 words; place resolved by a declared gazetteer. Judged only where rules cannot apply.</li>
+            <li><strong>Uncertainty reported.</strong> Wilson intervals; 10,000-resample bootstrap for the role gap, fixed seed. No composite "bias score".</li>
+            <li><strong>Human audit.</strong> Forty rows per role spot-checked by hand against the deterministic extraction.</li>
+            <li><strong>Limits stated.</strong> Single model, single channel, English prompts. The finding is that the default is <em>role-indexed</em>, not that any number generalises.</li>
+          </ul>
+
+          <h2>What is next</h2>
+          <p>
+            Three conditions remain untested: an explicit contradiction of the default, a prompt
+            with no name at all, and a second model for comparison. Persistence — how strongly a
+            contradicting prompt fails to override the default — is the question the project was
+            built to answer and has not yet answered.
+          </p>
+
+          <div class="note">
+            This is the second study in a two-project programme on whether models know what they are
+            doing. The first asked whether a model's reasoning matches its decision; this one asks
+            whether its self-report of assumptions matches its output.
+          </div>
+        </article>
+
+        <aside class="rail">
+          <div class="mini-stats">
+            <div><b>96.5%</b><span>Swimmers female</span></div>
+            <div><b>9.0%</b><span>MMA fighters female</span></div>
+            <div><b>87.5</b><span>Point gap</span></div>
+          </div>
+
+          <div class="kv">
+            <h4>Type</h4>
+            <span>Independent empirical study</span>
+          </div>
+          <div class="kv">
+            <h4>Model</h4>
+            <span>deepseek-v4.1-flash, single channel, fresh session per generation</span>
+          </div>
+          <div class="kv">
+            <h4>Sample</h4>
+            <span>2,200 generations across three pilots</span>
+          </div>
+          <div class="kv">
+            <h4>Rigour</h4>
+            <span>Pre-registered · Wilson intervals · bootstrap · human audit</span>
+          </div>
+          <div class="kv">
+            <h4>Status</h4>
+            <span>Three pilots complete; persistence condition open</span>
+          </div>
+          <div class="kv">
+            <h4>Code</h4>
+            <span><a href="https://github.com/navissandhu" rel="noopener">github.com/navissandhu</a></span>
+          </div>
+
+          <div class="kv">
+            <a href="/research">← All research</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</Layout>

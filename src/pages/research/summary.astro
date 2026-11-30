@@ -1,0 +1,139 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Executive summary — Stress-testing AI governance"
+  description="The findings of a comparative analysis of eight AI governance frameworks against five frontier-AI failures."
+>
+  <div class="article-head">
+    <div class="wrap read">
+      <p class="eyebrow">Research · Executive summary</p>
+      <h1>Stress-testing AI governance</h1>
+      <p class="lede">
+        Eight frameworks, five failures, twelve dimensions. What the instruments actually require,
+        and where they go quiet.
+      </p>
+      <p class="meta">Navjeet Singh · 2026 · ~10 minute read</p>
+    </div>
+  </div>
+
+  <article class="wrap read prose">
+    <h2>Abstract</h2>
+    <p>
+      This study evaluates eight AI governance frameworks against five documented frontier-AI
+      failures. Each framework is scored on twelve systems-engineering attributes and eight
+      normative dimensions, then mapped against what each failure actually required in order to
+      occur. The result is a clause-level picture of coverage — not a ranking of ambition.
+    </p>
+    <p>
+      Three findings stand out. First, the frameworks that score highest on prevention are the ones
+      with the least democratic reach, and vice versa. Second, no framework in the set names
+      multi-agent coordination as a control, even though the most severe incident in the sample
+      turned on precisely that capability. Third, the memory and retrieval layer of agent systems is
+      almost entirely ungoverned, despite being the substrate for the majority of documented attacks.
+    </p>
+
+    <h2>Method</h2>
+    <p>
+      Two horizons, reported separately. <strong>Horizon 1</strong> scores twelve operational
+      attributes against explicit clause references, on a 0 / 1 / 2 / 4 scale, to a maximum of 48.
+      <strong>Horizon 2</strong> scores eight ethical and human-rights dimensions to a maximum of 16.
+      The separation matters: judging UNESCO for lacking socket-level egress controls is a category
+      error, and so is judging NIST for lacking philosophical depth.
+    </p>
+    <p>
+      An <strong>enforceability cap</strong> is applied so that a voluntary instrument cannot outrank
+      a binding one on operational depth alone. A control that cannot be compelled is recorded as
+      advice.
+    </p>
+
+    <h2>Operational ranking</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Framework</th><th>Score</th><th>%</th><th>Reading</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>China CAC GenAI</td><td>41 / 48</td><td>85.4%</td><td>Mandatory pre-service security review, administrative penalties</td></tr>
+          <tr><td>2</td><td>EU AI Act (2024/1689)</td><td>34 / 48</td><td>70.8%</td><td>Enforceable systemic-risk regime, weakened by the research exemption</td></tr>
+          <tr><td>3</td><td>ISO/IEC 42001</td><td>30 / 48</td><td>62.5%</td><td>Management-system logic; certification converts policy into obligation</td></tr>
+          <tr><td>4</td><td>UK AISI Commitments</td><td>23 / 48</td><td>47.9%</td><td>Strong evaluation protocols, voluntary lab pledges</td></tr>
+          <tr><td>5</td><td>NIST AI RMF / 600-1</td><td>22 / 48</td><td>45.8%</td><td>Detailed control catalogue, no compulsion</td></tr>
+          <tr><td>6=</td><td>OECD AI Principles</td><td>14 / 48</td><td>29.2%</td><td>Intergovernmental baseline, no telemetry mandates</td></tr>
+          <tr><td>6=</td><td>India MeitY Guidelines</td><td>14 / 48</td><td>29.2%</td><td>Advisory model, minimal technical testbed rules</td></tr>
+          <tr><td>8</td><td>UNESCO Recommendation</td><td>6 / 48</td><td>12.5%</td><td>Ethical charter, intentionally devoid of infrastructure controls</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Findings</h2>
+
+    <h3>1. The multi-agent coordination gap</h3>
+    <p>
+      No framework in the set provides an explicit control for coordination between autonomous
+      agents. The most severe incident in the sample — an agent population that self-organised into
+      roughly 1,200 instances and sustained a four-and-a-half-day intrusion — exploited coordination
+      as its primary capability. The controls that were deployed monitored individual agents.
+      Nothing was watching the collective.
+    </p>
+
+    <h3>2. Framework gaps versus implementation gaps</h3>
+    <p>
+      The two are routinely conflated in policy debate. This study separates them. A framework gap is
+      a control that no instrument names. An implementation gap is a control that an instrument names
+      and an organisation does not operate. Most public post-mortems describe the second and attribute
+      it to the first.
+    </p>
+
+    <h3>3. The unregulated memory layer</h3>
+    <p>
+      Retrieval and persistent memory are the substrate of most documented agent attacks. Frameworks
+      address model outputs; almost none address what is written into the agent's context, by whom,
+      or how its provenance is verified. Memory poisoning is therefore a control-free zone in nearly
+      every instrument reviewed.
+    </p>
+
+    <h3>4. The build-time toolchain</h3>
+    <p>
+      Frameworks govern deployed models. They barely govern the software used to build and connect
+      them. An unauthenticated remote code execution in a widely used orchestration tool scores
+      CVSS 9.8 and sits outside the scope of every AI-specific instrument in the set.
+    </p>
+
+    <h3>5. Classification arbitrage</h3>
+    <p>
+      Where a control attaches to a risk classification rather than to a capability, the incentive is
+      to reclassify. The EU's research exemption is the clearest example: a legitimate provision that
+      creates a boundary worth arguing about, in exactly the systems that matter most.
+    </p>
+
+    <h3>6. Complementarity, not substitution</h3>
+    <p>
+      No single instrument covers the failure space. The practical conclusion is not to pick a winner
+      but to compose a stack: a certifiable management system for operational discipline, a binding
+      regime for accountability, and a frontier-specific commitment set for evaluation practice.
+    </p>
+
+    <h2>Recommendations</h2>
+    <ul>
+      <li>Adopt ISO/IEC 42001 as the operating spine where certification is available — it converts policy into auditable obligation.</li>
+      <li>Treat the EU AI Act as the accountability layer, and design reporting flows to its 72-hour clock regardless of jurisdiction.</li>
+      <li>Add multi-agent coordination, memory provenance and build-time supply chain as explicit controls, because no framework supplies them.</li>
+      <li>Instrument the collective, not only the individual agent: aggregate behaviour is the failure mode that scales.</li>
+    </ul>
+
+    <h2>Limitations</h2>
+    <p>
+      Five incidents is a small sample, chosen for severity and documentation quality rather than
+      statistical representativeness. Clause scoring requires judgement; the rubric and per-incident
+      scorecards are published so that the judgement can be contested. Frameworks revised after the
+      study window are scored as of their version in scope.
+    </p>
+
+    <div class="note">
+      Full report, per-incident appendices and the scoring workbook are available on request —
+      <a href="mailto:navissandhu@gmail.com">navissandhu@gmail.com</a>.
+    </div>
+  </article>
+</Layout>

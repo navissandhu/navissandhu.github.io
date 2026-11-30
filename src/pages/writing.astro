@@ -1,0 +1,61 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const posts = [
+  {
+    date: 'Nov 2026',
+    title: 'What eight AI governance frameworks get wrong about agents',
+    blurb:
+      'No framework in the set names multi-agent coordination as a control. The worst incident in my sample turned on exactly that.',
+    status: 'Published on LinkedIn',
+  },
+  {
+    date: 'Nov 2026',
+    title: 'Framework gaps are not implementation gaps',
+    blurb:
+      'Most post-mortems blame the regulation for a failure that the regulation already prohibited. The distinction matters for what you fix next.',
+    status: 'In progress',
+  },
+  {
+    date: 'Oct 2026',
+    title: 'The unregulated memory layer',
+    blurb:
+      'Frameworks govern what a model says. Almost none govern what gets written into its context, by whom, or how provenance is checked.',
+    status: 'Draft',
+  },
+];
+---
+
+<Layout
+  title="Writing"
+  description="Notes on AI governance, programme delivery and enterprise controls."
+>
+  <div class="article-head">
+    <div class="wrap read">
+      <p class="eyebrow">Writing</p>
+      <h1>Notes from the work</h1>
+      <p class="lede">
+        Short pieces on AI governance and delivery. Most start as LinkedIn posts and grow into
+        something longer.
+      </p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap read">
+      {posts.map((p) => (
+        <article style="border-bottom:1px solid var(--line);padding:0 0 24px;margin:0 0 24px">
+          <p class="eyebrow" style="margin-bottom:6px">{p.date} · {p.status}</p>
+          <h2 style="margin:0 0 8px;font-size:1.3rem">{p.title}</h2>
+          <p style="margin:0;color:var(--muted)">{p.blurb}</p>
+        </article>
+      ))}
+
+      <p>
+        Longer-form writing is published in the <a href="/research">research section</a>.
+        For day-to-day notes, <a href="https://www.linkedin.com/in/navjeetsinghsandhu" rel="noopener">LinkedIn</a>
+        is where it starts.
+      </p>
+    </div>
+  </section>
+</Layout>

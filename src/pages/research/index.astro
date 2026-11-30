@@ -1,0 +1,108 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Research — AI governance stress test"
+  description="A comparative analysis of eight AI governance frameworks against five frontier-AI failures."
+>
+  <div class="article-head">
+    <div class="wrap read">
+      <p class="eyebrow">Independent research</p>
+      <h1>Stress-testing AI governance</h1>
+      <p class="lede">
+        Two independent studies on how AI systems actually behave. One stress-tests governance
+        frameworks against real failures. The other measures what a model assumes when nobody
+        tells it anything.
+      </p>
+      <p class="meta">Published 2026 · 8 frameworks · 5 incidents · 12 operational dimensions</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap read">
+      <h2>The question</h2>
+      <p>
+        Most framework comparisons rank instruments by how comprehensive their prose sounds.
+        That tells you very little about whether a control would have stopped a specific attack.
+        This study asks a narrower, harder question: <strong>for each of five real frontier-AI
+        failures, which framework contained a control that would have prevented or contained it —
+        and which contained nothing?</strong>
+      </p>
+
+      <h2>What is in scope</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="meta">Frameworks (8)</div>
+          <p>
+            NIST AI RMF 1.0 + GenAI Profile · EU AI Act (2024/1689) · UNESCO Recommendation ·
+            ISO/IEC 42001:2023 · OECD AI Principles · UK AISI Frontier Safety Commitments ·
+            India MeitY AI Governance Guidelines · China CAC Generative AI Measures.
+          </p>
+        </article>
+        <article class="card">
+          <div class="meta">Incidents (5)</div>
+          <p>
+            Agent platform breach · autonomous crypto agent compromise · memory injection in an
+            agent framework · unauthenticated RCE in a build-time tool · hallucination in clinical
+            transcription.
+          </p>
+        </article>
+      </div>
+
+      <h2>Read it</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Executive summary</h3>
+          <p>The findings, the method, and the six gaps — in ten minutes.</p>
+          <a class="more" href="/research/summary">Read →</a>
+        </article>
+        <article class="card">
+          <h3>The matrix</h3>
+          <p>12 dimensions × 8 frameworks, with prevention and mitigation scores.</p>
+          <a class="more" href="/research/matrix">Open →</a>
+        </article>
+        <article class="card">
+          <h3>Incident briefs</h3>
+          <p>Each failure, the failure mode, and the controls that were missing.</p>
+          <a class="more" href="/research/incidents">Read →</a>
+        </article>
+        <article class="card">
+          <h3>Policy brief</h3>
+          <p>Four pages, written for a policy audience rather than an engineering one.</p>
+          <a class="more" href="/research/brief">Preview →</a>
+        </article>
+        <article class="card">
+          <div class="meta">Second study</div>
+          <h3>The Default Person</h3>
+          <p>
+            What a model assumes when a prompt gives no demographic — measured across 2,200
+            generations, three pilots, pre-registered protocols.
+          </p>
+          <a class="more" href="/research/default-person">Read →</a>
+        </article>
+      </div>
+
+      <h2>Method in one paragraph</h2>
+      <p>
+        Two horizons. <strong>Horizon 1</strong> scores twelve systems-engineering attributes —
+        agentic bounding, containment, telemetry, escalation, disclosure, enforcement — because
+        those are the attributes an incident actually tests. <strong>Horizon 2</strong> scores
+        eight normative dimensions, because an ethical charter should not be penalised for
+        lacking socket-level egress controls. The two are reported separately, then combined only
+        where the combination is meaningful.
+      </p>
+      <p>
+        A third construct — the <strong>enforceability cap</strong> — prevents a voluntary
+        instrument from outranking a binding one on operational depth alone. A control that
+        cannot be compelled is scored as advice, not as a control.
+      </p>
+
+      <div class="note">
+        The full report runs to roughly 30,000 words with per-incident appendices, a citation
+        register and reproducible scoring. The public pages here are the summary layer;
+        the underlying data and method notes are available on request.
+      </div>
+    </div>
+  </section>
+</Layout>

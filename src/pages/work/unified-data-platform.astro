@@ -1,0 +1,218 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Case study — Unified Data Platform"
+  description="Connecting 22 data-owning teams into a single lawful-access layer with a no-storage architecture: two weeks to two minutes, zero audit findings."
+>
+  <div class="article-head">
+    <div class="wrap read">
+      <p class="eyebrow">Case study · Data architecture</p>
+      <h1>Unified Data Platform</h1>
+      <p class="lede">
+        Orchestrating decentralised employee information into a trustworthy, on-demand source of
+        truth — by storing nothing at all.
+      </p>
+      <p class="meta">
+        Project Manager · core team of 3 direct reports, integration across 22 data-owning teams ·
+        executed in parallel with other major initiatives
+      </p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="stat-row">
+        <div class="stat"><b>2 min</b><span>Retrieval, down from ~2 weeks</span></div>
+        <div class="stat"><b>95%</b><span>Lawful requests with no manual step</span></div>
+        <div class="stat"><b>22</b><span>Data-owning teams integrated</span></div>
+        <div class="stat"><b>0</b><span>Audit findings on data access</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="doc">
+        <article class="doc-main prose">
+    <h2>The problem</h2>
+    <p>
+      An employee's lifecycle generates a rich but violently dispersed corpus of data: hiring records
+      from talent acquisition, compensation from finance, attendance from workforce administration,
+      travel and relocation claims from logistics, performance reviews from people management, legal
+      correspondence from compliance. Each stream lived in its own system with its own schema, access
+      protocol and retention policy.
+    </p>
+    <p>Two stakeholders were paralysed by this:</p>
+    <ul>
+      <li>
+        <strong>HR</strong> needed aggregated, unit-level views to answer grievances and shape policy,
+        but juggled multiple dashboards and Excel exports, reconciling inconsistencies by hand.
+      </li>
+      <li>
+        <strong>Legal</strong> needed granular, historically complete records — including former
+        employees — for litigation discovery and regulatory inquiry. It requested data rarely, so
+        data owners were unaccustomed to responding.
+      </li>
+    </ul>
+    <p>
+      A single Legal request could take two weeks: discover which team held which fragment, justify
+      the need, obtain approval from each data owner separately, then reconcile three formats from
+      three regions with non-identical date ranges. Approvals travelled by email, so leakage risk was
+      structural rather than incidental.
+    </p>
+
+    <h2>The decision that shaped everything</h2>
+    <p>
+      The platform would <strong>store nothing</strong>. No copies of employee documents. No
+      intermediate or analytical tables of sensitive attributes. Instead: "smart connections" — APIs
+      and batch jobs that pull data only when a lawful request arrives, only for the authorised
+      purpose, only for the authorised duration.
+    </p>
+    <blockquote>
+      The most compliant architecture is often the one that stores the least.
+    </blockquote>
+    <p>
+      This eliminated whole categories of risk at once: no redundant copies meant no inconsistency,
+      no unauthorised retention, and no need for fresh cross-border transfer mechanisms. Data stayed
+      in systems of origin that were already lawful for their own purposes.
+    </p>
+
+    <h2>My role</h2>
+    <p>
+      Project Manager with a compliance-led design remit and a core team of three — two developers
+      and a technical lead — operating in a matrix. Four parallel streams:
+    </p>
+    <ol>
+      <li>Coordinating 22 data-owning teams on interfaces, service expectations and compliance handshakes.</li>
+      <li>Translating Legal's discovery requirements (US and Canada) into system specifications.</li>
+      <li>Securing business approval from each data owner's leadership for flows and access policy.</li>
+      <li>Designing the security architecture with the enterprise data warehouse and central access management teams.</li>
+    </ol>
+    <p>
+      I acted as Legal's single point of contact — insulating them from internal negotiation — and as
+      the bridge to each data owner at final sign-off.
+    </p>
+
+    <h2>Architecture</h2>
+    <p>
+      The enterprise data warehouse served as the analytical backbone: SQL Server with SSIS for batch
+      movement, SSRS for reporting and Power BI for dashboards, with custom pipelines in Python and
+      SQL. Spring Boot APIs handled on-the-fly queries where batch was impossible.
+    </p>
+    <p>Integration took one of three forms, matched to each team's maturity:</p>
+    <ul>
+      <li><strong>API pull</strong> — REST calls to the owning system, used for inactive employees in archival systems.</li>
+      <li><strong>Batch ETL</strong> — the most common path; teams already fed the warehouse, so we read through row-level-secured views.</li>
+      <li><strong>File exchange</strong> — secured flat files into controlled storage, only where nothing else existed.</li>
+    </ul>
+    <p>
+      For historical requests, a two-stage retrieval queried warehouse partitions first, then the
+      archival system. The platform abstracted that complexity entirely.
+    </p>
+
+    <h2>Two interfaces, two threat models</h2>
+    <h3>Legal: availability dashboard, not data</h3>
+    <p>
+      Legal users saw a matrix showing which data categories existed for an employee — with counts,
+      never values. To see actual documents they raised a request from the dashboard: select
+      categories, cite a case reference as justification, acknowledge handling policy, confirm lawful
+      purpose. The system then assembled a digitally signed PDF into an IRM-enforced store,
+      time-limited and watermarked, with every download audited.
+    </p>
+    <p>
+      Under two minutes, end to end. No human intermediary touched the data. No email attachment was
+      generated.
+    </p>
+
+    <h3>HR: read-only, unit-scoped, every click logged</h3>
+    <ul>
+      <li><strong>Scope:</strong> an HR user sees only employees within their organisational unit; out-of-scope attempts are blocked and logged.</li>
+      <li><strong>No export:</strong> on-screen viewing only, with copy, print and right-click disabled.</li>
+      <li><strong>Audit trail:</strong> every expansion of a data category logged with user, timestamp and dwell time. A weekly access-pattern dashboard showed HR leadership who viewed what, how often; anomalies triggered alerts.</li>
+    </ul>
+
+    <h2>Compliance by design</h2>
+    <p>
+      Role-based access control ran through the central access management system with MFA and periodic
+      user access reviews. Legal access was pre-approved by the Legal head, so requests needed no
+      further human gate. HR unit scoping derived from the corporate directory and refreshed on login.
+    </p>
+    <p>
+      The largest risk removed was uncontrolled sharing: the legacy habit of emailing Excel files and
+      scanned PDFs that could be forwarded or left on unencrypted laptops. Email left the delivery
+      path entirely.
+    </p>
+
+    <h2>Outcomes</h2>
+    <ul>
+      <li><strong>Retrieval:</strong> two weeks → under two minutes for Legal; immediate for HR during live employee conversations.</li>
+      <li><strong>Automation:</strong> within six months, over 95% of lawful access requests were fulfilled with no manual intervention from data-owning teams.</li>
+      <li><strong>Assurance:</strong> multiple internal and external audits passed with zero findings on unauthorised access or leakage; compliance formally endorsed the platform as the sole channel for cross-functional employee data requests.</li>
+      <li><strong>Extension:</strong> later extended to read-only manager views, with the architecture under evaluation for retention and compliance analytics.</li>
+    </ul>
+
+    <h2>What I took from it</h2>
+    <p>
+      <strong>Twenty-two teams can align without a single system retirement.</strong> We never asked
+      anyone to give up their silo. We defined what they needed to expose and under what conditions.
+      The necessity of GDPR compliance, not an executive mandate, was the effective persuasion.
+    </p>
+    <p>
+      <strong>Access control is about what happens after viewing, not just who views.</strong>
+      Read-only interfaces, IRM-protected downloads and granular audit trails created the trust
+      environment in which data owners stopped fearing Legal requests.
+    </p>
+    <p>
+      <strong>A core team of three can deliver enterprise-scale integration</strong> when the principle
+      is connection rather than migration. Most heavy lifting came from existing warehouse and API
+      infrastructure; our contribution was the orchestration layer and the negotiated policy.
+    </p>
+
+    <div class="note">
+      Prepared for portfolio purposes. Organisational and system names anonymised; metrics presented
+      as aggregates under confidentiality agreements. Verifiable with the employer on inquiry.
+    </div>
+        </article>
+
+        <aside class="rail">
+          <div class="mini-stats">
+            <div><b>2 min</b><span>Down from two weeks</span></div>
+            <div><b>95%</b><span>Requests fully automated</span></div>
+            <div><b>0</b><span>Audit findings</span></div>
+          </div>
+
+          <div class="kv">
+            <h4>Role</h4>
+            <span>Project Manager · compliance-led solution design</span>
+          </div>
+          <div class="kv">
+            <h4>Team</h4>
+            <span>3 direct reports, matrixed · 22 data-owning teams integrated</span>
+          </div>
+          <div class="kv">
+            <h4>Principle</h4>
+            <span>Store nothing — orchestrate lawful access at request time</span>
+          </div>
+          <div class="kv">
+            <h4>Stack</h4>
+            <span>SQL Server · SSIS · SSRS · Power BI · Spring Boot · Python</span>
+          </div>
+          <div class="kv">
+            <h4>Stakeholders</h4>
+            <span>HR, Legal (US/Canada), EDW, central access management</span>
+          </div>
+          <div class="kv">
+            <h4>Also</h4>
+            <span>Endorsed by compliance as the sole channel for employee data requests</span>
+          </div>
+
+          <div class="kv">
+            <a href="/work">← All case studies</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</Layout>

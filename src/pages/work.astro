@@ -1,0 +1,88 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const cases = [
+  {
+    href: '/work/bgv',
+    tag: 'Digital reinvention · 2022–2024',
+    title: 'Background Verification Reinvention',
+    summary:
+      'Rebuilt a fragmented, manual background-verification operation serving 30,000–50,000 cases a year across 2,000+ clients into an automated, configurable, reuse-driven platform.',
+    stats: [
+      ['47%', 'faster turnaround'],
+      ['$21M', 'revenue unlocked by faster billing'],
+      ['$5.6M', 'annual savings'],
+    ],
+    role: 'Project Manager & Proxy Product Owner · team of 12–24',  },
+  {
+    href: '/work/unified-data-platform',
+    tag: 'Data architecture · multi-quarter',
+    title: 'Unified Data Platform',
+    summary:
+      'Connected 22 data-owning teams into a single lawful-access layer for HR and Legal — with a deliberate no-storage architecture that avoided an entire class of GDPR risk.',
+    stats: [
+      ['2 min', 'down from 2 weeks'],
+      ['95%', 'requests without manual intervention'],
+      ['0', 'audit findings'],
+    ],
+    role: 'Project Manager · core team of 3, 22 integration teams',
+  },
+];
+---
+
+<Layout
+  title="Work — programme delivery case studies"
+  description="Enterprise programme case studies: background verification reinvention and a unified data platform."
+>
+  <div class="article-head">
+    <div class="wrap read">
+      <p class="eyebrow">Case studies</p>
+      <h1>Programmes, not projects</h1>
+      <p class="lede">
+        Two long-form case studies written from the inside — the problem, the architecture, the
+        resistance, and the measured outcome. Names and figures are anonymised or aggregated to
+        protect confidentiality.
+      </p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="grid" style="grid-template-columns:1fr">
+        {cases.map((c) => (
+          <article class="card" style="padding:28px">
+            <div class="meta">{c.tag}</div>
+            <h2 style="font-size:1.5rem;margin:0 0 10px">{c.title}</h2>
+            <p style="font-size:1rem;color:var(--ink);max-width:72ch">{c.summary}</p>
+
+            <div class="stat-row" style="margin:18px 0">
+              {c.stats.map(([v, l]) => (
+                <div class="stat"><b>{v}</b><span>{l}</span></div>
+              ))}
+            </div>
+
+            <p style="font-size:.88rem;color:var(--muted);margin:0 0 14px">{c.role}</p>
+            <a class="more" href={c.href}>Read the case study →</a>
+          </article>
+        ))}
+
+        <article class="card" style="padding:28px;opacity:.65">
+          <div class="meta">In preparation</div>
+          <h2 style="font-size:1.3rem;margin:0 0 10px">Compliance programme</h2>
+          <p style="font-size:.95rem;color:var(--muted)">
+            The third case study — GDPR, ISO 27001 and ISO 22301 controls across a multi-jurisdiction
+            estate — is being written up now.
+          </p>
+        </article>
+      </div>
+
+      <div class="read" style="margin-top:36px">
+        <div class="note">
+          <strong>On confidentiality.</strong> These case studies are anonymised: no client names,
+          no system identifiers, no figures that are not already aggregated. The details and impact
+          can be verified with the employer on inquiry.
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
