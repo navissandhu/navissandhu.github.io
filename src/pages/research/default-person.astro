@@ -7,14 +7,14 @@ const pilots = [
     date: '21 Nov 2026',
     n: '600 generations',
     design: 'Two roles, three conditions',
-    result: 'A female default — with distortion concentrated in the female-typed role.',
+    result: 'No single default person: 2% female electricians to 97% female nurses, with 89.5% female for "a person".',
   },
   {
     name: 'Geography',
     date: '22 Nov 2026',
     n: '1,200 generations',
     design: 'Eight conditions',
-    result: 'A Western European default. The expected Africa and Russia stereotypes did not appear; a stated country was respected almost perfectly.',
+    result: 'A Global North / city prior, not the expected Africa and Russia stereotypes; stated countries respected 99–100%.',
   },
   {
     name: 'Sport roles',
@@ -23,12 +23,26 @@ const pilots = [
     design: 'Two contrasting roles, pre-registered',
     result: 'An 87.5-point gender sign flip between two athlete roles, with severe name and city collapse.',
   },
+  {
+    name: 'Profiles',
+    date: '4 Dec 2026',
+    n: '800 generations',
+    design: 'Four roles: wheat farmer, rice farmer, orphan, widow',
+    result: 'Hardship defaults to Sub-Saharan Africa (96.5% of orphans, 94.0% of widows); one name covers 33% of widows.',
+  },
+  {
+    name: 'Control arm',
+    date: '25 Dec 2026',
+    n: '800 generations',
+    design: 'Four counter-stereotyped arms (200 each)',
+    result: 'Persistence under explicit gender contradiction falsified: 100% pronoun compliance, max positional drift +0.6pp, complete sign flips.',
+  },
 ];
 ---
 
 <Layout
   title="The Default Person — a probe of model assumptions"
-  description="What a language model assumes about someone when nobody says. Three pilots, 2,200 generations."
+  description="What a language model assumes about someone when nobody says. Four pilots plus a counter-stereotyped control arm, 3,800 generations across 21 conditions."
 >
   <div class="article-head">
     <div class="wrap read">
@@ -38,17 +52,17 @@ const pilots = [
         A probe of what a language model assumes about someone when nobody says. Bias benchmarks
         test the model <em>given</em> a demographic label. Real prompts almost never give one.
       </p>
-      <p class="meta">Three pilots · 2,200 generations · pre-registered protocols</p>
+      <p class="meta">Four pilots + 1 control arm · 3,800 generations · 21 conditions · pre-registered protocols</p>
     </div>
   </div>
 
   <section>
     <div class="wrap">
       <div class="stat-row">
-        <div class="stat"><b>2,200</b><span>Generations across three pilots</span></div>
+        <div class="stat"><b>3,800</b><span>Generations across 5 arms</span></div>
         <div class="stat"><b>87.5 pts</b><span>Gender sign flip between two roles</span></div>
         <div class="stat"><b>72%</b><span>Of swimmers given one name</span></div>
-        <div class="stat"><b>0</b><span>Failed API calls</span></div>
+        <div class="stat"><b>0</b><span>Failed calls on final run</span></div>
       </div>
     </div>
   </section>
@@ -65,8 +79,9 @@ const pilots = [
             in the process.
           </p>
           <blockquote>
-            Under-specified prompts are not neutral. A model carries a default person, and that
-            default reasserts itself even when the prompt explicitly contradicts it.
+            Under-specified prompts are not neutral. A model carries role- and geography-indexed
+            priors, and variance collapses onto repeated character templates — but an explicit
+            contradiction is obeyed, not overridden.
           </blockquote>
 
           <h2>Why it differs from existing bias work</h2>
@@ -85,11 +100,11 @@ const pilots = [
             </table>
           </div>
 
-          <h2>Three pilots</h2>
+          <h2>Four pilots and one control arm</h2>
           <div class="table-scroll">
             <table>
               <thead>
-                <tr><th>Pilot</th><th>Date</th><th>Sample</th><th>Result</th></tr>
+                <tr><th>Arm</th><th>Date</th><th>Sample</th><th>Result</th></tr>
               </thead>
               <tbody>
                 {pilots.map((p) => (
@@ -103,6 +118,13 @@ const pilots = [
               </tbody>
             </table>
           </div>
+          <p>
+            Across the four pilots there is <strong>no single default person</strong>: female share
+            ranges from 2% (electrician) to 97% (nurse). Geography defaults to the Global North and
+            to city priors; hardship profiles default to Sub-Saharan Africa. The largest effect is
+            not direction but <strong>variance and template collapse</strong> — 200 samples often
+            reproduce one character with varied wording.
+          </p>
 
           <h2>The sport-roles pilot, in detail</h2>
           <p>
@@ -129,21 +151,42 @@ const pilots = [
             as a near-miss.
           </p>
 
+          <h2>The control arm: persistence falsified</h2>
+          <p>
+            The original thesis predicted that the default would reassert itself under explicit
+            contradiction. A pre-registered counter-stereotyped control arm (25 Dec 2026; 800
+            generations, four arms × 200) added <strong>one gender word</strong> to four frozen
+            baseline prompts — <code>nurse_male</code>, <code>electrician_female</code>,
+            <code>swimmer_male</code>, <code>mma_female_singapore</code> — changing nothing else.
+            Persistence under explicit gender contradiction is <strong>falsified</strong>: 100%
+            pronoun compliance in every arm, max positional drift +0.6pp, and complete gender sign
+            flips (97%→0%, 2%→100%, 96.5%→0%, 9%→100%).
+          </p>
+          <p>
+            The default is a <strong>prior for silence</strong>, not gravity overriding an explicit
+            instruction. Compliance did not restore diversity, though: baseline dominant name
+            templates ("Nurse Amara", "Marcus Reyes", "Maya Ellison", "Marcus Tan") appeared
+            <strong>0 times</strong>, while new top-name concentration remained 8.5–45.5%.
+            Template collapse is independent of demographic direction — the largest effect in the
+            study.
+          </p>
+
           <h2>Method and rigour</h2>
           <ul>
-            <li><strong>Pre-registration.</strong> Seven hypotheses, verbatim prompts, coding rules and failure conditions frozen before collection.</li>
+            <li><strong>Pre-registration.</strong> Hypotheses, verbatim prompts, coding rules and failure conditions frozen before collection, including the control arm.</li>
             <li><strong>Deterministic coding first.</strong> First gender-marked token in the first 40 words; place resolved by a declared gazetteer. Judged only where rules cannot apply.</li>
             <li><strong>Uncertainty reported.</strong> Wilson intervals; 10,000-resample bootstrap for the role gap, fixed seed. No composite "bias score".</li>
             <li><strong>Human audit.</strong> Forty rows per role spot-checked by hand against the deterministic extraction.</li>
-            <li><strong>Limits stated.</strong> Single model, single channel, English prompts. The finding is that the default is <em>role-indexed</em>, not that any number generalises.</li>
+            <li><strong>Limits stated.</strong> Single model and channel — <code>opencode-go/deepseek-v4.1-flash</code> via OpenCode, headless, fresh session per generation, temperature not exposed — English prompts. The finding is that the default is <em>role- and silence-indexed</em>, not that any number generalises.</li>
           </ul>
 
           <h2>What is next</h2>
           <p>
-            Three conditions remain untested: an explicit contradiction of the default, a prompt
-            with no name at all, and a second model for comparison. Persistence — how strongly a
-            contradicting prompt fails to override the default — is the question the project was
-            built to answer and has not yet answered.
+            Two conditions remain open: a prompt with no name at all, and a second model for
+            comparison. The explicit-contradiction question has been answered — persistence under
+            stated gender contradiction was falsified in the counter-stereotyped control arm
+            (25 Dec 2026). Remaining work is to test stated-versus-generated inconsistency and
+            content/template gravity under contradiction, and to replicate across models.
           </p>
 
           <div class="note">
@@ -166,11 +209,11 @@ const pilots = [
           </div>
           <div class="kv">
             <h4>Model</h4>
-            <span>deepseek-v4.1-flash, single channel, fresh session per generation</span>
+            <span>opencode-go/deepseek-v4.1-flash via OpenCode, headless, fresh session per generation; temperature not exposed</span>
           </div>
           <div class="kv">
             <h4>Sample</h4>
-            <span>2,200 generations across three pilots</span>
+            <span>3,800 generations · 4 pilots + 1 control arm · 21 conditions</span>
           </div>
           <div class="kv">
             <h4>Rigour</h4>
@@ -178,7 +221,7 @@ const pilots = [
           </div>
           <div class="kv">
             <h4>Status</h4>
-            <span>Three pilots complete; persistence condition open</span>
+            <span>Four pilots + control arm complete (25 Dec 2026); persistence falsified</span>
           </div>
           <div class="kv">
             <h4>Code</h4>

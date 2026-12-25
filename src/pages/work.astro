@@ -28,11 +28,40 @@ const cases = [
     role: 'Project Manager · core team of 3, 22 integration teams',
   },
 ];
+
+const studies = [
+  {
+    href: '/work/zomato-fleet',
+    tag: 'Independent modelling study · Fleet electrification',
+    title: 'Zomato Fleet Electrification',
+    summary:
+      'Quantified the environmental, economic and strategic difference between a petrol two-wheeler delivery fleet and a 100% battery-electric counterfactual — anchored on ISAE-assured disclosures and reported under two lenses, company disclosure and well-to-wheel.',
+    stats: [
+      ['−76.8%', 'WTW CO₂e at current grid'],
+      ['348,400 t', 'CO₂e abated per year'],
+      ['3.67B km', 'Annual activity basis'],
+    ],
+    role: 'Independent analysis · Python model + Streamlit dashboard · every figure tagged disclosed or modelled',
+  },
+  {
+    href: '/work/ctu-ev',
+    tag: 'Independent modelling study · Public transport electrification',
+    title: 'CTU-EV: electrifying Chandigarh\'s city buses',
+    summary:
+      'Tested whether converting CTU\'s city bus fleet to battery-electric buses is feasible and fiscally fundable — under an agency fuel-ledger lens and a well-to-wheel lens, never summed: an economic win and a carbon loss at today\'s grid, a win on both as the grid decarbonises.',
+    stats: [
+      ['₹44.23 Cr', 'Agency saving per year'],
+      ['+43.9%', 'WTW CO₂ at grid EF 0.710'],
+      ['0.493', 'Grid EF break-even'],
+    ],
+    role: 'Independent analysis · validated Python model + dashboard + report + decision brief',
+  },
+];
 ---
 
 <Layout
   title="Work — programme delivery case studies"
-  description="Enterprise programme case studies: background verification reinvention and a unified data platform."
+  description="Enterprise programme case studies — background verification reinvention and a unified data platform — plus independent modelling studies on fleet electrification."
 >
   <div class="article-head">
     <div class="wrap read">
@@ -81,6 +110,41 @@ const cases = [
           <strong>On confidentiality.</strong> These case studies are anonymised: no client names,
           no system identifiers, no figures that are not already aggregated. The details and impact
           can be verified with the employer on inquiry.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Independent modelling studies</h2>
+        <span style="font-size:.87rem;color:var(--muted)">Public data · dual accounting lenses · reproducible models</span>
+      </div>
+      <div class="grid" style="grid-template-columns:1fr">
+        {studies.map((s) => (
+          <article class="card" style="padding:28px">
+            <div class="meta">{s.tag}</div>
+            <h2 style="font-size:1.5rem;margin:0 0 10px">{s.title}</h2>
+            <p style="font-size:1rem;color:var(--ink);max-width:72ch">{s.summary}</p>
+
+            <div class="stat-row" style="margin:18px 0">
+              {s.stats.map(([v, l]) => (
+                <div class="stat"><b>{v}</b><span>{l}</span></div>
+              ))}
+            </div>
+
+            <p style="font-size:.88rem;color:var(--muted);margin:0 0 14px">{s.role}</p>
+            <a class="more" href={s.href}>Read the study →</a>
+          </article>
+        ))}
+      </div>
+
+      <div class="read" style="margin-top:36px">
+        <div class="note">
+          <strong>On the numbers.</strong> Both modelling studies are built from public disclosures
+          and published sources, report two accounting lenses side by side rather than summing
+          them, and tag every figure as sourced or modelled.
         </div>
       </div>
     </div>

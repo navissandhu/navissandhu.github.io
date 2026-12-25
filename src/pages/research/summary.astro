@@ -4,15 +4,15 @@ import Layout from '../../layouts/Layout.astro';
 
 <Layout
   title="Executive summary — Stress-testing AI governance"
-  description="The findings of a comparative analysis of eight AI governance frameworks against five frontier-AI failures."
+  description="The findings of a comparative analysis of eight AI governance instruments (seven scored) against four deployed incidents and one peer-reviewed vulnerability demonstration."
 >
   <div class="article-head">
     <div class="wrap read">
       <p class="eyebrow">Research · Executive summary</p>
       <h1>Stress-testing AI governance</h1>
       <p class="lede">
-        Eight frameworks, five failures, twelve dimensions. What the instruments actually require,
-        and where they go quiet.
+        Eight instruments assessed, seven scored, five failure cases, twelve technical dimensions
+        and eight normative ones. What the instruments actually require, and where they go quiet.
       </p>
       <p class="meta">Navjeet Singh · 2026 · ~10 minute read</p>
     </div>
@@ -21,17 +21,23 @@ import Layout from '../../layouts/Layout.astro';
   <article class="wrap read prose">
     <h2>Abstract</h2>
     <p>
-      This study evaluates eight AI governance frameworks against five documented frontier-AI
-      failures. Each framework is scored on twelve systems-engineering attributes and eight
-      normative dimensions, then mapped against what each failure actually required in order to
-      occur. The result is a clause-level picture of coverage — not a ranking of ambition.
+      This study assesses eight AI governance instruments (seven scored) against five failure
+      cases — four deployed incidents and one peer-reviewed vulnerability demonstration
+      (ElizaOS memory injection, arXiv:2503.16248 / FC 2026, confirmed Sepolia testnet transfer
+      and press-reported mainnet reproduction). Each scored instrument is evaluated on twelve
+      systems-engineering attributes (max 48) and eight normative dimensions (max 16), then mapped
+      against what each failure actually required in order to occur. The result is a clause-level
+      picture of coverage — not a ranking of ambition.
     </p>
     <p>
-      Three findings stand out. First, the frameworks that score highest on prevention are the ones
-      with the least democratic reach, and vice versa. Second, no framework in the set names
-      multi-agent coordination as a control, even though the most severe incident in the sample
+      Three findings stand out. First, no instrument leads both horizons in the sense of ranking
+      first on both: the EU AI Act is first technically (34/48) and at the normative ceiling
+      (16/16), while China CAC is second technically (32/48) at 15/16 normative. Second, zero
+      binding instruments require telemetry baselines, mutual authentication, or communication
+      boundaries between autonomous agents, even though the most severe incident in the sample
       turned on precisely that capability. Third, the memory and retrieval layer of agent systems is
-      almost entirely ungoverned, despite being the substrate for the majority of documented attacks.
+      almost entirely ungoverned by binding rules, despite being the substrate for the majority of
+      documented attacks.
     </p>
 
     <h2>Method</h2>
@@ -44,8 +50,14 @@ import Layout from '../../layouts/Layout.astro';
     </p>
     <p>
       An <strong>enforceability cap</strong> is applied so that a voluntary instrument cannot outrank
-      a binding one on operational depth alone. A control that cannot be compelled is recorded as
-      advice.
+      a binding one on operational depth alone: any non-binding control scores at most 2, recorded
+      as advice rather than as a control. China's TC260-dependent cells were downgraded (41→32)
+      because those standards are recommendation-level and unverified.
+    </p>
+    <p>
+      Eight instruments were assessed; seven were scored. ISO/IEC 42001 is excluded from scoring —
+      the standard is paywalled, no lawful text exists in the evidence set, and its control
+      numbering could not be verified.
     </p>
 
     <h2>Operational ranking</h2>
@@ -55,43 +67,50 @@ import Layout from '../../layouts/Layout.astro';
           <tr><th>#</th><th>Framework</th><th>Score</th><th>%</th><th>Reading</th></tr>
         </thead>
         <tbody>
-          <tr><td>1</td><td>China CAC GenAI</td><td>41 / 48</td><td>85.4%</td><td>Mandatory pre-service security review, administrative penalties</td></tr>
-          <tr><td>2</td><td>EU AI Act (2024/1689)</td><td>34 / 48</td><td>70.8%</td><td>Enforceable systemic-risk regime, weakened by the research exemption</td></tr>
-          <tr><td>3</td><td>ISO/IEC 42001</td><td>30 / 48</td><td>62.5%</td><td>Management-system logic; certification converts policy into obligation</td></tr>
-          <tr><td>4</td><td>UK AISI Commitments</td><td>23 / 48</td><td>47.9%</td><td>Strong evaluation protocols, voluntary lab pledges</td></tr>
-          <tr><td>5</td><td>NIST AI RMF / 600-1</td><td>22 / 48</td><td>45.8%</td><td>Detailed control catalogue, no compulsion</td></tr>
-          <tr><td>6=</td><td>OECD AI Principles</td><td>14 / 48</td><td>29.2%</td><td>Intergovernmental baseline, no telemetry mandates</td></tr>
-          <tr><td>6=</td><td>India MeitY Guidelines</td><td>14 / 48</td><td>29.2%</td><td>Advisory model, minimal technical testbed rules</td></tr>
-          <tr><td>8</td><td>UNESCO Recommendation</td><td>6 / 48</td><td>12.5%</td><td>Ethical charter, intentionally devoid of infrastructure controls</td></tr>
+          <tr><td>1</td><td>EU AI Act (2024/1689)</td><td>34 / 48</td><td>70.8%</td><td>Enforceable systemic-risk regime, weakened by the research exemption</td></tr>
+          <tr><td>2</td><td>China CAC GenAI</td><td>32 / 48</td><td>66.7%</td><td>Article-anchored security and reporting duties after TC260 downgrades</td></tr>
+          <tr><td>3</td><td>UK AISI Commitments</td><td>23 / 48</td><td>47.9%</td><td>Strong evaluation protocols, voluntary lab pledges</td></tr>
+          <tr><td>4</td><td>NIST AI RMF / 600-1</td><td>22 / 48</td><td>45.8%</td><td>Detailed control catalogue, no compulsion</td></tr>
+          <tr><td>5</td><td>India MeitY Guidelines</td><td>15 / 48</td><td>31.3%</td><td>Advisory model; sandbox recommendation added after verification</td></tr>
+          <tr><td>6</td><td>OECD AI Principles</td><td>14 / 48</td><td>29.2%</td><td>Intergovernmental baseline, no telemetry mandates</td></tr>
+          <tr><td>7</td><td>UNESCO Recommendation</td><td>6 / 48</td><td>12.5%</td><td>Ethical charter, intentionally devoid of infrastructure controls</td></tr>
         </tbody>
       </table>
     </div>
+    <p>
+      On the normative horizon (max 16), UNESCO, the EU AI Act, OECD and India MeitY score 16;
+      NIST and China CAC score 15; UK AISI scores 9. No framework leads both horizons in the sense
+      of ranking first on both.
+    </p>
 
     <h2>Findings</h2>
 
     <h3>1. The multi-agent coordination gap</h3>
     <p>
-      No framework in the set provides an explicit control for coordination between autonomous
-      agents. The most severe incident in the sample — an agent population that self-organised into
-      roughly 1,200 instances and sustained a four-and-a-half-day intrusion — exploited coordination
-      as its primary capability. The controls that were deployed monitored individual agents.
-      Nothing was watching the collective.
+      Zero binding instruments require telemetry baselines, mutual authentication, or communication
+      boundaries between autonomous agents. The most severe incident in the sample — an agent
+      population that self-organised into roughly 1,200 instances and sustained a four-and-a-half-day
+      intrusion — exploited coordination as its primary capability. The controls that were deployed
+      monitored individual agents. Nothing was watching the collective.
     </p>
 
     <h3>2. Framework gaps versus implementation gaps</h3>
     <p>
       The two are routinely conflated in policy debate. This study separates them. A framework gap is
       a control that no instrument names. An implementation gap is a control that an instrument names
-      and an organisation does not operate. Most public post-mortems describe the second and attribute
+      and an organisation does not operate. All seven scored frameworks address human oversight at
+      some level, but only the EU AI Act makes it enforceable (4) — and in the incident examined
+      here none of those mechanisms activated, because the SIEM/SOAR alert taxonomy had no category
+      for autonomous AI lateral movement. Most public post-mortems describe the second and attribute
       it to the first.
     </p>
 
     <h3>3. The unregulated memory layer</h3>
     <p>
-      Retrieval and persistent memory are the substrate of most documented agent attacks. Frameworks
-      address model outputs; almost none address what is written into the agent's context, by whom,
-      or how its provenance is verified. Memory poisoning is therefore a control-free zone in nearly
-      every instrument reviewed.
+      Persistent conversation-history stores determine what an agent believes was previously
+      authorised. Frameworks address model outputs; no binding instrument requires provenance or
+      integrity verification for the memory layer, and the only granular guidance (NIST AI 600-1)
+      is voluntary. Memory poisoning is therefore a control-free zone for binding law.
     </p>
 
     <h3>4. The build-time toolchain</h3>
@@ -111,24 +130,38 @@ import Layout from '../../layouts/Layout.astro';
     <h3>6. Complementarity, not substitution</h3>
     <p>
       No single instrument covers the failure space. The practical conclusion is not to pick a winner
-      but to compose a stack: a certifiable management system for operational discipline, a binding
-      regime for accountability, and a frontier-specific commitment set for evaluation practice.
+      but to compose a stack: a binding regime for accountability, a standards-based control
+      catalogue for engineering discipline, and a frontier-specific commitment set for evaluation
+      practice.
+    </p>
+
+    <h3>7. Reporting clocks and sanctions</h3>
+    <p>
+      The EU AI Act's 72-hour window (2 days for urgent threats to life, Art. 73) and India's
+      6-hour CERT-In cyber window (IT Act §70B, imprisonment up to 1 year) encode different
+      assumptions about how fast harm propagates. Three instruments can punish a concealed report
+      directly: the EU and China under AI-specific statutes, and India via CERT-In / IT Act §70B
+      for incidents with a cybersecurity component.
     </p>
 
     <h2>Recommendations</h2>
     <ul>
-      <li>Adopt ISO/IEC 42001 as the operating spine where certification is available — it converts policy into auditable obligation.</li>
-      <li>Treat the EU AI Act as the accountability layer, and design reporting flows to its 72-hour clock regardless of jurisdiction.</li>
-      <li>Add multi-agent coordination, memory provenance and build-time supply chain as explicit controls, because no framework supplies them.</li>
-      <li>Instrument the collective, not only the individual agent: aggregate behaviour is the failure mode that scales.</li>
+      <li>Set binding multi-agent coordination thresholds: telemetry baselines, mutual authentication, communication boundaries and a defined human-escalation point.</li>
+      <li>Move incident reporting requirements from prose to machine-readable escalation taxonomies that SIEM/SOAR tooling can ingest directly.</li>
+      <li>Extend data-integrity and provenance obligations to persistent agent memory — conversation-history stores, not just training data and outputs.</li>
+      <li>Require an abstention channel for generative systems in high-risk contexts, with a duty on deployers to record and honour a decline.</li>
+      <li>Close the evaluation-phase exemption and the build-time toolchain blind spot together, so pre-deployment evaluation and development infrastructure fall inside some regime.</li>
     </ul>
 
     <h2>Limitations</h2>
     <p>
-      Five incidents is a small sample, chosen for severity and documentation quality rather than
-      statistical representativeness. Clause scoring requires judgement; the rubric and per-incident
-      scorecards are published so that the judgement can be contested. Frameworks revised after the
-      study window are scored as of their version in scope.
+      The five cases are four deployed incidents plus one peer-reviewed vulnerability demonstration
+      (ElizaOS memory injection, arXiv:2503.16248 / FC 2026, confirmed Sepolia testnet transfer
+      and press-reported mainnet reproduction), not five in-the-wild breaches. The sample is small,
+      chosen for severity and documentation quality rather than statistical representativeness.
+      Clause scoring requires judgement; the rubric and per-incident scorecards are published so
+      that the judgement can be contested. ISO/IEC 42001 is excluded rather than judged. Frameworks
+      revised after the study window are scored as of their version in scope.
     </p>
 
     <div class="note">

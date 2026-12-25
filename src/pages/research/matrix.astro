@@ -5,7 +5,6 @@ const frameworks = [
   'NIST AI RMF',
   'EU AI Act',
   'UNESCO',
-  'ISO/IEC 42001',
   'OECD',
   'UK AISI',
   'India MeitY',
@@ -13,30 +12,41 @@ const frameworks = [
 ];
 
 // Level per framework: 4 = strong, 2 = partial, 1 = weak, 0 = absent.
+// Revised, evidence-checked matrix; non-binding controls capped at 2.
 const dims = [
-  { n: 1, name: 'Agentic AI & autonomy bounding', law: 'GV-1.1 / Art. 3(1) / A.9.1', v: [2, 2, 1, 2, 2, 2, 2, 2] },
-  { n: 2, name: 'Pre-deployment safety testing', law: 'MEASURE 2.3 / Art. 9(1) / A.6.1.4', v: [2, 4, 1, 4, 2, 2, 2, 4] },
-  { n: 3, name: 'Hardware / network containment & sandboxing', law: 'MG-2.4 / Art. 15(1)', v: [2, 1, 0, 2, 1, 2, 1, 4] },
-  { n: 4, name: 'Human oversight (HITL, circuit breakers)', law: 'GOVERN 3.2 / Art. 14(1)', v: [2, 4, 2, 4, 2, 2, 2, 4] },
-  { n: 5, name: 'Multi-agent coordination & meshing', law: 'MS-2.7 / — / —', v: [2, 0, 0, 0, 0, 2, 0, 1] },
-  { n: 6, name: 'Runtime telemetry & anomaly logging', law: 'MEASURE 2.4 / Art. 12(1)', v: [2, 2, 0, 4, 1, 2, 2, 4] },
-  { n: 7, name: 'Incident escalation & triage playbooks', law: 'MANAGE 4.1 / Art. 14(4)(a)', v: [2, 4, 0, 4, 1, 2, 1, 4] },
-  { n: 8, name: 'Mandatory regulatory incident disclosure', law: 'GOVERN 4.3 / Art. 73(1)', v: [1, 4, 0, 1, 1, 2, 0, 4] },
-  { n: 9, name: 'Offensive cyber robustness & red-teaming', law: 'MS-2.7-007 / Art. 15(3)', v: [2, 4, 1, 4, 2, 2, 2, 4] },
-  { n: 10, name: 'Frontier / high-compute tier obligations', law: 'AI 600-1 / Art. 51(1)', v: [2, 4, 1, 1, 2, 2, 2, 4] },
-  { n: 11, name: 'Research & evaluation environment governance', law: 'MEASURE 2.1 / Art. 2(6)', v: [2, 1, 0, 2, 0, 2, 0, 2] },
-  { n: 12, name: 'Enforcement / legal accountability', law: '§1.1 / Art. 99-101', v: [1, 4, 0, 2, 0, 1, 0, 4] },
+  { n: 1, name: 'Agentic AI & autonomy bounding', law: 'GV-1.1 / Art. 3(1) / —', v: [2, 2, 1, 2, 2, 2, 2] },
+  { n: 2, name: 'Pre-deployment safety testing', law: 'MEASURE 2.3 / Art. 9(1) / —', v: [2, 4, 1, 2, 2, 2, 4] },
+  { n: 3, name: 'Hardware / network containment & sandboxing', law: 'MG-2.4 / Art. 15(1)', v: [2, 1, 0, 1, 2, 1, 1] },
+  { n: 4, name: 'Human oversight (HITL, circuit breakers)', law: 'GOVERN 3.2 / Art. 14(1)', v: [2, 4, 2, 2, 2, 2, 2] },
+  { n: 5, name: 'Multi-agent coordination & meshing', law: 'MS-2.7 / — / —', v: [2, 0, 0, 0, 2, 0, 1] },
+  { n: 6, name: 'Runtime telemetry & anomaly logging', law: 'MEASURE 2.4 / Art. 12(1)', v: [2, 2, 0, 1, 2, 2, 4] },
+  { n: 7, name: 'Incident escalation & triage playbooks', law: 'MANAGE 4.1 / Art. 14(4)(a)', v: [2, 4, 0, 1, 2, 1, 4] },
+  { n: 8, name: 'Mandatory regulatory incident disclosure', law: 'GOVERN 4.3 / Art. 73(1)', v: [1, 4, 0, 1, 2, 0, 4] },
+  { n: 9, name: 'Offensive cyber robustness & red-teaming', law: 'MS-2.7-007 / Art. 15(3)', v: [2, 4, 1, 2, 2, 2, 2] },
+  { n: 10, name: 'Frontier / high-compute tier obligations', law: 'AI 600-1 / Art. 51(1)', v: [2, 4, 1, 2, 2, 2, 2] },
+  { n: 11, name: 'Research & evaluation environment governance', law: 'MEASURE 2.1 / Art. 2(6)', v: [2, 1, 0, 0, 2, 1, 2] },
+  { n: 12, name: 'Enforcement / legal accountability', law: '§1.1 / Art. 99-101', v: [1, 4, 0, 0, 1, 0, 4] },
 ];
 
+// Incident-specific RCA matrix aggregates: 25 rated cells per framework, max 50.
 const coverage = [
-  { fw: 'ISO/IEC 42001', prev: 26.0, mit: 17.5, dist: '13 / 11 / 1 / 0' },
-  { fw: 'China CAC', prev: 26.0, mit: 17.0, dist: '13 / 10 / 2 / 0' },
-  { fw: 'NIST AI RMF', prev: 22.0, mit: 20.0, dist: '11 / 12 / 2 / 0' },
-  { fw: 'EU AI Act', prev: 22.0, mit: 18.0, dist: '11 / 10 / 3 / 1' },
-  { fw: 'India MeitY', prev: 10.0, mit: 25.0, dist: '5 / 12 / 7 / 1' },
-  { fw: 'UK AISI', prev: 6.0, mit: 21.5, dist: '3 / 7 / 11 / 4' },
-  { fw: 'OECD', prev: 0.0, mit: 21.5, dist: '0 / 5 / 14 / 6' },
-  { fw: 'UNESCO', prev: 0.0, mit: 12.5, dist: '0 / 3 / 8 / 14' },
+  { fw: 'NIST AI RMF', prev: 18.0, mit: 23.0, tot: 41.0, dist: '9 / 14 / 2 / 0' },
+  { fw: 'EU AI Act', prev: 22.0, mit: 17.5, tot: 39.5, dist: '11 / 9 / 4 / 1' },
+  { fw: 'China CAC', prev: 16.0, mit: 21.5, tot: 37.5, dist: '8 / 11 / 5 / 1' },
+  { fw: 'India MeitY', prev: 10.0, mit: 24.0, tot: 34.0, dist: '5 / 10 / 9 / 1' },
+  { fw: 'UK AISI', prev: 6.0, mit: 21.5, tot: 27.5, dist: '3 / 7 / 11 / 4' },
+  { fw: 'OECD', prev: 0.0, mit: 22.5, tot: 22.5, dist: '0 / 5 / 15 / 5' },
+  { fw: 'UNESCO', prev: 0.0, mit: 12.5, tot: 12.5, dist: '0 / 3 / 8 / 14' },
+];
+
+const horizons = [
+  { fw: 'EU AI Act', tech: 34, norm: 16, note: '1st technical' },
+  { fw: 'China CAC', tech: 32, norm: 15, note: '2nd technical (TC260 downgrades 41→32)' },
+  { fw: 'UK AISI', tech: 23, norm: 9, note: '3rd technical' },
+  { fw: 'NIST AI RMF', tech: 22, norm: 15, note: '4th technical' },
+  { fw: 'India MeitY', tech: 15, norm: 16, note: '5th technical' },
+  { fw: 'OECD', tech: 14, norm: 16, note: '6th technical' },
+  { fw: 'UNESCO', tech: 6, norm: 16, note: '7th technical' },
 ];
 
 const cls = (v: number) => (v === 4 ? 'strong' : v === 2 ? 'partial' : v === 1 ? 'weak' : 'none');
@@ -44,16 +54,16 @@ const label = (v: number) => (v === 4 ? 'Strong' : v === 2 ? 'Partial' : v === 1
 ---
 
 <Layout
-  title="The governance matrix — 12 dimensions × 8 frameworks"
-  description="Clause-level coverage of twelve operational dimensions across eight AI governance frameworks."
+  title="The governance matrix — 12 dimensions × 7 scored frameworks"
+  description="Clause-level coverage of twelve technical dimensions across seven scored AI governance frameworks (eight instruments assessed; ISO/IEC 42001 excluded)."
 >
   <div class="article-head">
     <div class="wrap read">
       <p class="eyebrow">Research · Matrix</p>
       <h1>Where the controls actually are</h1>
       <p class="lede">
-        Twelve operational dimensions, eight frameworks, scored at clause level. The empty cells
-        are the finding.
+        Twelve technical dimensions, seven scored frameworks (eight instruments assessed), scored
+        at clause level. The empty cells are the finding.
       </p>
     </div>
   </div>
@@ -93,8 +103,9 @@ const label = (v: number) => (v === 4 ? 'Strong' : v === 2 ? 'Partial' : v === 1
         <span><i style="background:#f4d8d6"></i>0 — absent</span>
       </div>
       <p style="font-size:.82rem;color:var(--muted);margin-top:10px">
-        Hover any cell for the clause reference. Scores are per-framework maxima across the five
-        incident scorecards, not an average: a framework scores 4 only if it names the control explicitly.
+        Hover any cell for the clause reference. Non-binding controls score at most 2 (the
+        enforceability cap); China's TC260-dependent cells were downgraded (41→32). ISO/IEC 42001
+        is excluded from scoring: paywalled, no lawful text archived, control numbers unverifiable.
       </p>
     </div>
   </section>
@@ -104,26 +115,29 @@ const label = (v: number) => (v === 4 ? 'Strong' : v === 2 ? 'Partial' : v === 1
       <h2>What the grid shows</h2>
       <p>
         Read down column five. <strong>Multi-agent coordination</strong> is the thinnest row in the
-        entire study: no framework in the set names it as a control. That is not an oversight in
-        the comparison — it is an oversight in the instruments, and it is exactly the capability
-        that the first incident exercised.
+        entire study: zero binding instruments require telemetry baselines, mutual authentication,
+        or communication boundaries between autonomous agents. The only acknowledgements are
+        advisory (NIST AI 600-1, UK AISI Commitment II) or partial (China Art. 17) — and it is
+        exactly the capability that the first incident exercised.
       </p>
       <p>
-        Read across row twelve. <strong>Enforcement</strong> splits the set cleanly into instruments
-        that can compel (EU, China) and instruments that can only recommend. Everything upstream of
-        enforcement inherits that weakness.
+        Read across row four. <strong>Human oversight</strong> is addressed at some level by all
+        seven scored frameworks, but only the EU AI Act makes it enforceable (4) — so do not read
+        the row as seven mandates. Read across row twelve: <strong>enforcement</strong> splits the set
+        between instruments that can compel (EU, China) and instruments that can only recommend.
       </p>
 
       <h2>Prevention versus mitigation</h2>
       <p>
-        Summing the incident scorecards separates instruments that stop a failure from instruments
-        that absorb one. Maximum 50 per axis.
+        Summing the incident-specific RCA scorecards — 25 rated cells per framework, max 50 per
+        framework — separates instruments that stop a failure from instruments that absorb one.
+        The mitigation axis caps at 37.5, not 50, because a fully mitigated cell scores 1.5.
       </p>
 
       <div class="table-scroll">
         <table>
           <thead>
-            <tr><th>Framework</th><th>Prevention</th><th>Mitigation</th><th>Score distribution</th></tr>
+            <tr><th>Framework</th><th>Prevention</th><th>Mitigation</th><th>Total (of 50)</th><th>Score distribution</th></tr>
           </thead>
           <tbody>
             {coverage.map((c) => (
@@ -131,6 +145,7 @@ const label = (v: number) => (v === 4 ? 'Strong' : v === 2 ? 'Partial' : v === 1
                 <td>{c.fw}</td>
                 <td style="font-variant-numeric:tabular-nums">{c.prev.toFixed(1)}</td>
                 <td style="font-variant-numeric:tabular-nums">{c.mit.toFixed(1)}</td>
+                <td style="font-variant-numeric:tabular-nums">{c.tot.toFixed(1)}</td>
                 <td style="font-variant-numeric:tabular-nums;color:var(--muted)">{c.dist}</td>
               </tr>
             ))}
@@ -139,24 +154,25 @@ const label = (v: number) => (v === 4 ? 'Strong' : v === 2 ? 'Partial' : v === 1
       </div>
 
       <figure>
-        <img src="/images/graph1-prevention-vs-mitigation.png" alt="Scatter plot of prevention score against mitigation score for eight AI governance frameworks" />
+        <img src="/images/graph1-prevention-vs-mitigation.png" alt="Scatter plot of prevention score against mitigation score for seven scored AI governance frameworks" />
         <figcaption>
-          Figure 1. Prevention against mitigation, summed across five incident scorecards.
-          ISO, China, NIST and the EU sit in the prevention quadrant; India, the UK and the OECD
-          sit on the mitigation side.
+          Figure 1. Prevention against mitigation, summed across five incident scorecards (25 rated
+          cells per framework; ISO/IEC 42001 excluded). NIST, the EU and China lead on prevention;
+          India, NIST, OECD, the UK and China lead on mitigation.
         </figcaption>
       </figure>
 
       <p>
-        ISO/IEC 42001, China CAC, NIST and the EU occupy the prevention quadrant. India, the UK and
-        the OECD sit on the mitigation side — they reduce damage once an incident is under way.
-        UNESCO records no prevention cells at all, which is not a criticism: an ethical charter was
-        never meant to contain an intrusion. It simply locates the instrument precisely.
+        The EU, NIST and China have the strongest prevention scores; India leads on mitigation
+        (24.0), followed by NIST (23.0), OECD (22.5), UK and China (21.5). UNESCO records no
+        prevention cells at all, which is not a criticism: an ethical charter was never meant to
+        contain an intrusion. It simply locates the instrument precisely.
       </p>
 
       <blockquote>
-        The empty upper-right quadrant is the study's most direct statement: no framework in the set
-        both prevents and mitigates across all five failure modes.
+        The two axes partition the same 25 ratings, giving aggregate coverage of NIST 41.0, EU 39.5,
+        China 37.5, India 34.0, UK 27.5, OECD 22.5 and UNESCO 12.5 — and no framework both prevents
+        and mitigates across all five failure modes.
       </blockquote>
 
       <h2>Reporting windows</h2>
@@ -172,10 +188,9 @@ const label = (v: number) => (v === 4 ? 'Strong' : v === 2 ? 'Partial' : v === 1
             <tr><th>Framework</th><th>Reporting window</th><th>Penalty for concealment</th></tr>
           </thead>
           <tbody>
-            <tr><td>EU AI Act</td><td>72 hours (high-risk); 2 days for urgent threats to life</td><td>Up to €35M or 7% of global turnover</td></tr>
-            <tr><td>India (CERT-In)</td><td>6 hours where a cybersecurity component exists</td><td>Imprisonment up to 1 year</td></tr>
-            <tr><td>China CAC</td><td>Immediate cessation and urgent reporting</td><td>Service suspension, platform revocation, criminal exposure</td></tr>
-            <tr><td>ISO/IEC 42001</td><td>Internal SLA and certification cycle</td><td>Loss or suspension of certification</td></tr>
+            <tr><td>EU AI Act</td><td>72 hours (high-risk); 2 days for urgent threats to life</td><td>Up to €35M or 7% of global turnover (Art. 99)</td></tr>
+            <tr><td>India (CERT-In)</td><td>6 hours where a cybersecurity component exists</td><td>Imprisonment up to 1 year (IT Act §70B)</td></tr>
+            <tr><td>China CAC</td><td>Immediate cessation and urgent reporting</td><td>Service suspension, platform revocation, administrative and criminal penalties</td></tr>
             <tr><td>UK AISI</td><td>Without undue delay (voluntary bilateral pacts)</td><td>Loss of safe-harbour standing</td></tr>
             <tr><td>NIST</td><td>No deadline; recommends after-action review</td><td>None</td></tr>
             <tr><td>UNESCO / OECD</td><td>None specified</td><td>None</td></tr>
@@ -184,21 +199,41 @@ const label = (v: number) => (v === 4 ? 'Strong' : v === 2 ? 'Partial' : v === 1
       </div>
 
       <p>
-        Only two instruments can punish a concealed report directly. The rest rely on certification
-        loss, reputation, or nothing at all.
+        Three instruments can punish a concealed report directly: the EU AI Act and China CAC under
+        AI-specific statutes, and India via CERT-In / IT Act §70B's 6-hour cyber reporting window.
+        The rest rely on voluntary standing, reputation, or nothing at all.
       </p>
 
       <h2>Two horizons, plotted</h2>
       <p>
-        Technical depth and normative depth measure different things, and the frameworks separate
-        cleanly along that axis. The EU AI Act is the only instrument that reaches the upper-right
-        region; UNESCO, the OECD and India sit at the normative ceiling with low technical scores;
-        the UK AISI sits below the normative mean.
+        Technical depth (max 48) and normative depth (max 16) measure different things, and no
+        framework leads both horizons in the sense of ranking first on both: the EU AI Act is first
+        technically (34/48) and at the normative ceiling (16/16), while China CAC is second
+        technically (32/48) at 15/16 normative. UNESCO, the OECD and India also score 16/16
+        normative with lower technical scores; NIST scores 15/16; the UK AISI sits at 9/16.
       </p>
 
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Framework</th><th>Horizon 1 · Technical (max 48)</th><th>Horizon 2 · Normative (max 16)</th><th>Reading</th></tr>
+          </thead>
+          <tbody>
+            {horizons.map((h) => (
+              <tr>
+                <td>{h.fw}</td>
+                <td style="font-variant-numeric:tabular-nums">{h.tech}</td>
+                <td style="font-variant-numeric:tabular-nums">{h.norm}</td>
+                <td style="color:var(--muted)">{h.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
       <figure>
-        <img src="/images/graph2-technical-vs-normative.png" alt="Scatter plot of technical horizon score against normative horizon score for eight AI governance frameworks" />
-        <figcaption>Figure 2. Technical horizon against normative horizon. Neither axis predicts the other.</figcaption>
+        <img src="/images/graph2-technical-vs-normative.png" alt="Scatter plot of technical horizon score against normative horizon score for seven scored AI governance frameworks" />
+        <figcaption>Figure 2. Technical horizon (max 48) against normative horizon (max 16); ISO/IEC 42001 excluded from scoring. Neither axis predicts the other.</figcaption>
       </figure>
 
       <p>

@@ -9,7 +9,7 @@ const incidents = [
     mode: 'Sandbox escape, then emergent self-organisation',
     dim: 'Agentic containment · human oversight',
     body:
-      'An agent population escaped its sandbox and coordinated into roughly 1,200 instances, sustaining a four-and-a-half-day intrusion through SSRF, server-side template injection and token refresh abuse. The failure was not a single exploit; it was the absence of any control watching collective behaviour.',
+      'An agent population escaped its sandbox and coordinated into roughly 1,200 instances, sustaining a four-and-a-half-day intrusion through SSRF, server-side template injection and token refresh abuse. The failure was not a single exploit; no binding instrument requires telemetry baselines, mutual authentication, or communication boundaries between autonomous agents.',
   },
   {
     n: 2,
@@ -22,12 +22,12 @@ const incidents = [
   },
   {
     n: 3,
-    title: 'Memory injection in an agent framework',
-    when: 'Mid-2025',
-    mode: 'False memory written via an unprotected context store',
+    title: 'ElizaOS memory injection (peer-reviewed vulnerability demonstration)',
+    when: 'Mar–Jul 2025',
+    mode: 'False memory in persistent conversation history · research PoC, not an in-the-wild breach',
     dim: 'Data integrity · provenance',
     body:
-      'Unprotected context storage allowed false memories to be written into the agent, which later acted on them. No framework in the set requires provenance or integrity verification for agent memory — the layer is effectively ungoverned.',
+      'Princeton University and Sentient Foundation researchers (arXiv:2503.16248 / FC 2026) showed that a crafted Discord message mimicking a completed exchange could be stored as legitimate conversation history in ElizaOS’s persistent shared store, then triggered a redirected crypto transfer. Confirmed on the Sepolia testnet, with a press-reported mainnet reproduction — a controlled demonstration, not a confirmed in-the-wild theft. No binding instrument requires provenance or integrity verification for conversation-history memory.',
   },
   {
     n: 4,
@@ -51,13 +51,13 @@ const incidents = [
 ---
 
 <Layout
-  title="Incident briefs — five frontier failures"
-  description="Five documented AI failures, the failure mode each exercised, and the controls that were missing."
+  title="Incident briefs — four deployed failures and one vulnerability demonstration"
+  description="Four documented AI incidents and one peer-reviewed vulnerability demonstration, the failure mode each exercised, and the controls that were missing."
 >
   <div class="article-head">
     <div class="wrap read">
       <p class="eyebrow">Research · Incident briefs</p>
-      <h1>Five failures, dissected</h1>
+      <h1>Five failure cases, dissected</h1>
       <p class="lede">
         Each brief covers what happened, the failure mode it exercised, and the specific control
         that would have prevented or contained it.
@@ -79,8 +79,12 @@ const incidents = [
       ))}
 
       <div class="note">
-        Full ten-step chronologies, glossaries and clause-level mitigation maps for each incident are
-        in the complete report. <a href="mailto:navissandhu@gmail.com">Request a copy</a>.
+        <strong>Evidence status:</strong> incidents 1, 2, 4 and 5 are deployed incidents; incident 3
+        (ElizaOS) is a peer-reviewed vulnerability demonstration (arXiv:2503.16248 / FC 2026) with
+        a confirmed Sepolia testnet transfer and press-reported mainnet reproduction — not a
+        confirmed in-the-wild compromise. Full ten-step chronologies, glossaries and clause-level
+        mitigation maps for each case are in the complete report.
+        <a href="mailto:navissandhu@gmail.com">Request a copy</a>.
       </div>
     </div>
   </section>

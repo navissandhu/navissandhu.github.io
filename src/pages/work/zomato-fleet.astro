@@ -1,0 +1,211 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const scenarios = [
+  { name: 'Current grid', ef: '0.716 (disclosed)', bev: '105,531', abated: '348,400', cut: '−76.8%' },
+  { name: 'Illustrative 50% RE (modelled)', ef: '0.420', bev: '61,904', abated: '392,027', cut: '−86.4%' },
+  { name: 'Corporate green PPA', ef: '0.050', bev: '7,369', abated: '446,561', cut: '−98.4%' },
+  { name: 'ICE baseline', ef: '—', bev: '453,930', abated: '—', cut: '—' },
+];
+---
+
+<Layout
+  title="Zomato Fleet Electrification — environmental & business impact analysis"
+  description="Quantifying the environmental, economic and strategic difference between a petrol two-wheeler delivery fleet and a 100% battery-electric counterfactual, under two accounting lenses."
+>
+  <div class="article-head">
+    <div class="wrap read">
+      <p class="eyebrow">Independent modelling study · Fleet electrification</p>
+      <h1>Zomato Fleet Electrification</h1>
+      <p class="lede">
+        Quantifying the environmental, economic and strategic difference between Zomato's
+        (Eternal Ltd.) petrol two-wheeler delivery fleet and a 100% battery-electric
+        counterfactual — anchored on ISAE-assured disclosures and reported under two accounting
+        lenses: the company's disclosure method and an academic well-to-wheel boundary.
+      </p>
+      <p class="meta">
+        Independent modelling study · Python model + Streamlit dashboard ·
+        every figure tagged as disclosed or modelled · national totals, all services blended
+      </p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="stat-row">
+        <div class="stat"><b>3.67B km</b><span>Annual fleet distance (assured basis)</span></div>
+        <div class="stat"><b>−76.8%</b><span>Well-to-wheel CO₂e at current grid</span></div>
+        <div class="stat"><b>348,400 t</b><span>CO₂e abated per year (current grid)</span></div>
+        <div class="stat"><b>+₹4,445</b><span>Modelled monthly rider saving</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="doc">
+        <article class="doc-main prose">
+          <h2>The question</h2>
+          <p>
+            If every delivery partner rode a battery-electric two-wheeler instead of a petrol one,
+            what would change — emissions, air quality, noise, rider economics, and the grid and
+            charging constraints that decide whether it can actually be done? The analysis is
+            bounded to national totals for delivery-distance activity; food and quick-commerce
+            services are aggregated into one blended fleet.
+          </p>
+
+          <h2>The activity basis</h2>
+          <p>
+            Reported Scope 3 Category 9 emissions (110,175 tCO₂e) divided by reported intensity
+            (29.99 gCO₂e/km) yield an implied annual fleet distance of <strong>≈3.67 billion km</strong>
+            (≈10.07 million km/day). That assured basis is the primary activity metric. An
+            order-based top-down estimate of 7.67 billion km is carried only as an upper sensitivity.
+          </p>
+
+          <h2>Method: two lenses</h2>
+          <p>
+            Emissions are computed well-to-wheel (GHG Protocol), not tailpipe-only: an ICE factor of
+            123.5 g CO₂/km (105.0 tailpipe + 18.5 upstream), and a BEV factor derived from a gross
+            grid draw of 0.0401 kWh/km (88% charging efficiency, 15% transmission and distribution
+            losses) at the CEA grid emission factor of 0.716 kg CO₂/kWh. Every result is also
+            reported under the company's own disclosure method so the two lenses can be compared
+            rather than conflated.
+          </p>
+          <blockquote>
+            The same fleet, the same electricity, two boundaries: the disclosure lens reports
+            13.16 g CO₂/km of abatement; the well-to-wheel lens reports 94.79 g/km — a factor of
+            about 7.2.
+          </blockquote>
+          <p>
+            That gap is not an error in either lens. It is the difference a system boundary makes:
+            the company's metric covers what its disclosure covers, while the well-to-wheel view adds
+            the upstream fuel chain and power generation. The comparison also makes a reporting
+            point: the company's intensity metric fell 10.5% from FY22 to FY25 while its
+            <strong>absolute</strong> Category 9 emissions rose 44.6% (76,190 → 110,175 t) —
+            intensity-based reporting does not reflect absolute growth.
+          </p>
+
+          <h2>Emissions results</h2>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th>Scenario (basis A: 3.67B km/yr)</th><th>Grid EF (kg CO₂/kWh)</th><th>BEV t/yr</th><th>Abated t/yr</th><th>Reduction</th></tr>
+              </thead>
+              <tbody>
+                {scenarios.map((s) => (
+                  <tr>
+                    <td>{s.name}</td>
+                    <td style="font-variant-numeric:tabular-nums;white-space:nowrap">{s.ef}</td>
+                    <td style="font-variant-numeric:tabular-nums">{s.bev}</td>
+                    <td style="font-variant-numeric:tabular-nums">{s.abated}</td>
+                    <td style="font-variant-numeric:tabular-nums">{s.cut}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p>
+            On the modelled order-based sensitivity (basis B, current grid) the abatement rises to
+            ≈727,000 tCO₂e/yr. At a 70% BS-VI fleet share, criteria-pollutant reductions on basis A
+            are ≈4,117 t CO, 1,051 t HC+NOx, 588 t NOx and 34 t exhaust PM₂.₅/PM₁₀ per year. The
+            resulting electricity demand — ≈147 GWh — is ≈0.008% of national generation, so national
+            grid supply is not a binding constraint.
+          </p>
+          <p>
+            Noise is reported qualitatively: a source-level reduction of ≈20 dB(A) (77 → ≈56 dB)
+            places delivery traffic within WHO night-noise guidance and domestic silence-zone
+            limits. It is deliberately not converted to money.
+          </p>
+
+          <h2>Rider and strategic economics</h2>
+          <p>These are modelled inputs for a full-time rider at 3,500 km/month, not audited outcomes.</p>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th>Parameter (modelled)</th><th>ICE 2-wheeler</th><th>BEV (battery-as-a-service)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Variable cost</td><td>₹2.67/km</td><td>₹1.40/km (−47.5%)</td></tr>
+                <tr><td>Monthly cost</td><td>₹9,345 (fuel 7,945 + maintenance 1,400)</td><td>₹4,900 (swap 4,375 + maintenance 525)</td></tr>
+                <tr><td>Net difference</td><td>—</td><td><strong>+₹4,445/month</strong></td></tr>
+                <tr><td>Charging interruption</td><td>4–5 h ⇒ ≈9.6 foregone deliveries/day</td><td>Swap &lt;90 s ⇒ ≈0 foregone</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Two strategic lines are modelled and flagged as such: carbon-credit revenue at 100% EV of
+            ≈₹34.8 Cr/yr (₹29.6–44.4 Cr at ₹850–1,275 per tonne), and petrol-import avoidance of
+            ≈₹833 Cr/yr (≈₹1,738 Cr on the order-modelled basis B).
+          </p>
+
+          <h2>Feasibility</h2>
+          <p>
+            The grid is not the constraint; the depot and the battery are. Identified constraints
+            are localised: residential sanction loads of 1–2 kW in high-density areas, spatial
+            clustering of charging demand, and a daily range deficit of 50–80 km for full-time
+            riders (≈70 km usable range against 120–150 km duty cycles). That deficit is what
+            motivates a battery-swapping architecture — with an LFP battery mandate for ambient
+            conditions above 45 °C and a 1.5 km siting radius.
+          </p>
+
+          <h2>Limits</h2>
+          <ul>
+            <li>Scope 3 figures carry limited assurance only; Scopes 1–2 are reasonably assured.</li>
+            <li>Trip-distance, charging-behaviour and rider-productivity parameters are modelled, not measured.</li>
+            <li>No Carbon Credit Certificate had traded under India's CCTS as of writing, so credit revenue is theoretical.</li>
+            <li>The BS-IV/BS-VI fleet split is undisclosed and exposed as a slider; the 0.420 kg CO₂/kWh scenario is illustrative, with no governmental source.</li>
+            <li>Results are national aggregates; city- and region-level analysis is deferred.</li>
+          </ul>
+
+          <h2>What I took from it</h2>
+          <p>
+            <strong>Two lenses beat one.</strong> A single boundary would have produced a confident
+            number that half the audience would reject. Reporting the disclosure and well-to-wheel
+            views side by side turns the gap itself into the finding — and keeps every figure tagged
+            as disclosed or modelled, with a dashboard that lets the reader move the assumptions.
+          </p>
+
+          <div class="note">
+            Independent analysis built from public company disclosures and published references
+            (Eternal Annual Report FY25, Eternal CDP FY25, CEA CO₂ Baseline Database, WHO / UNECE /
+            IS 3028). Figures reproduce validated <code>model.py</code> outputs; the interactive
+            dashboard recomputes them from the inputs.
+          </div>
+        </article>
+
+        <aside class="rail">
+          <div class="mini-stats">
+            <div><b>−76.8%</b><span>WTW CO₂e at current grid</span></div>
+            <div><b>3.67B km</b><span>Annual activity basis</span></div>
+            <div><b>₹4,445</b><span>Modelled rider saving / month</span></div>
+          </div>
+
+          <div class="kv">
+            <h4>Type</h4>
+            <span>Independent modelling study</span>
+          </div>
+          <div class="kv">
+            <h4>Method</h4>
+            <span>Dual accounting — company disclosure lens vs well-to-wheel (GHG Protocol)</span>
+          </div>
+          <div class="kv">
+            <h4>Inputs</h4>
+            <span>Eternal Annual Report &amp; CDP FY25 · CEA grid factors · WHO / UNECE / IS 3028</span>
+          </div>
+          <div class="kv">
+            <h4>Built with</h4>
+            <span>Python validated model · Streamlit dashboard</span>
+          </div>
+          <div class="kv">
+            <h4>Assurance</h4>
+            <span>Scope 3 = ISAE 3410 limited; all modelled parameters flagged</span>
+          </div>
+
+          <div class="kv">
+            <a href="/work">← All work</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</Layout>

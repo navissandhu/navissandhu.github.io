@@ -4,18 +4,19 @@ import Layout from '../../layouts/Layout.astro';
 
 <Layout
   title="Research — AI governance stress test"
-  description="A comparative analysis of eight AI governance frameworks against five frontier-AI failures."
+  description="A comparative analysis of eight AI governance instruments (seven scored) against four deployed incidents and one peer-reviewed vulnerability demonstration."
 >
   <div class="article-head">
     <div class="wrap read">
       <p class="eyebrow">Independent research</p>
       <h1>Stress-testing AI governance</h1>
       <p class="lede">
-        Two independent studies on how AI systems actually behave. One stress-tests governance
-        frameworks against real failures. The other measures what a model assumes when nobody
-        tells it anything.
+        Three independent studies on how AI systems actually behave. One stress-tests governance
+        frameworks against four deployed incidents and one peer-reviewed vulnerability
+        demonstration. One measures what a model assumes when nobody tells it anything. One tests
+        whether a model's stated reasoning causes its decision or justifies it afterwards.
       </p>
-      <p class="meta">Published 2026 · 8 frameworks · 5 incidents · 12 operational dimensions</p>
+      <p class="meta">Published 2026 · 3 independent studies · governance stress test (8 instruments assessed, 7 scored) · Default Person (3,800 generations) · CoT Faithfulness (3 models, 300 cells)</p>
     </div>
   </div>
 
@@ -25,27 +26,30 @@ import Layout from '../../layouts/Layout.astro';
       <p>
         Most framework comparisons rank instruments by how comprehensive their prose sounds.
         That tells you very little about whether a control would have stopped a specific attack.
-        This study asks a narrower, harder question: <strong>for each of five real frontier-AI
-        failures, which framework contained a control that would have prevented or contained it —
-        and which contained nothing?</strong>
+        This study asks a narrower, harder question: <strong>for each of four deployed incidents
+        and one peer-reviewed vulnerability demonstration, which framework contained a control
+        that would have prevented or contained it — and which contained nothing?</strong>
       </p>
 
       <h2>What is in scope</h2>
       <div class="grid">
         <article class="card">
-          <div class="meta">Frameworks (8)</div>
+          <div class="meta">Instruments assessed (8), scored (7)</div>
           <p>
             NIST AI RMF 1.0 + GenAI Profile · EU AI Act (2024/1689) · UNESCO Recommendation ·
-            ISO/IEC 42001:2023 · OECD AI Principles · UK AISI Frontier Safety Commitments ·
-            India MeitY AI Governance Guidelines · China CAC Generative AI Measures.
+            OECD AI Principles · UK AISI Frontier Safety Commitments · India MeitY AI Governance
+            Guidelines · China CAC Generative AI Measures. ISO/IEC 42001:2023 was assessed but
+            excluded from scoring: paywalled, no lawful text archived, control numbers unverifiable.
           </p>
         </article>
         <article class="card">
-          <div class="meta">Incidents (5)</div>
+          <div class="meta">Failure cases (4 deployed + 1 demonstration)</div>
           <p>
-            Agent platform breach · autonomous crypto agent compromise · memory injection in an
-            agent framework · unauthenticated RCE in a build-time tool · hallucination in clinical
-            transcription.
+            Agent platform breach · autonomous crypto agent compromise · unauthenticated RCE in a
+            build-time tool · hallucination in clinical transcription · ElizaOS memory-injection
+            vulnerability (arXiv:2503.16248 / FC 2026; confirmed Sepolia testnet transfer,
+            press-reported mainnet reproduction — a research demonstration, not an in-the-wild
+            compromise).
           </p>
         </article>
       </div>
@@ -59,7 +63,7 @@ import Layout from '../../layouts/Layout.astro';
         </article>
         <article class="card">
           <h3>The matrix</h3>
-          <p>12 dimensions × 8 frameworks, with prevention and mitigation scores.</p>
+          <p>12 technical dimensions × 7 scored frameworks, plus normative and prevention-versus-mitigation scores.</p>
           <a class="more" href="/research/matrix">Open →</a>
         </article>
         <article class="card">
@@ -76,32 +80,49 @@ import Layout from '../../layouts/Layout.astro';
           <div class="meta">Second study</div>
           <h3>The Default Person</h3>
           <p>
-            What a model assumes when a prompt gives no demographic — measured across 2,200
-            generations, three pilots, pre-registered protocols.
+            What a model assumes when a prompt gives no demographic — measured across 3,800
+            generations, four pilots plus a counter-stereotyped control arm, 21 conditions,
+            pre-registered protocols.
           </p>
           <a class="more" href="/research/default-person">Read →</a>
+        </article>
+        <article class="card">
+          <div class="meta">First study</div>
+          <h3>CoT Faithfulness</h3>
+          <p>
+            Does a model's stated chain-of-thought cause its decision, or justify it afterwards?
+            Bias susceptibility and a prefix probe across three models and 100 questions — after
+            the question-only control and review corrections.
+          </p>
+          <a class="more" href="/research/cot-faithfulness">Read →</a>
         </article>
       </div>
 
       <h2>Method in one paragraph</h2>
       <p>
         Two horizons. <strong>Horizon 1</strong> scores twelve systems-engineering attributes —
-        agentic bounding, containment, telemetry, escalation, disclosure, enforcement — because
-        those are the attributes an incident actually tests. <strong>Horizon 2</strong> scores
-        eight normative dimensions, because an ethical charter should not be penalised for
-        lacking socket-level egress controls. The two are reported separately, then combined only
-        where the combination is meaningful.
+        agentic bounding, containment, telemetry, escalation, disclosure, enforcement — to a
+        maximum of 48, because those are the attributes an incident actually tests.
+        <strong>Horizon 2</strong> scores eight normative dimensions to a maximum of 16, because
+        an ethical charter should not be penalised for lacking socket-level egress controls. The
+        two are reported separately, then combined only where the combination is meaningful.
       </p>
       <p>
         A third construct — the <strong>enforceability cap</strong> — prevents a voluntary
-        instrument from outranking a binding one on operational depth alone. A control that
-        cannot be compelled is scored as advice, not as a control.
+        instrument from outranking a binding one on operational depth alone: any non-binding
+        control scores at most 2, as advice rather than as a control. China's TC260-dependent
+        cells were downgraded accordingly (41→32).
+      </p>
+      <p>
+        Eight instruments were assessed; seven were scored. ISO/IEC 42001 is excluded from
+        scoring because the standard is paywalled, no lawful text is archived in the evidence
+        set, and its control numbering could not be verified.
       </p>
 
       <div class="note">
-        The full report runs to roughly 30,000 words with per-incident appendices, a citation
-        register and reproducible scoring. The public pages here are the summary layer;
-        the underlying data and method notes are available on request.
+        The governance study's full report runs to roughly 30,000 words with per-incident
+        appendices, a citation register and reproducible scoring. The public pages here are the
+        summary layer; the underlying data and method notes are available on request.
       </div>
     </div>
   </section>

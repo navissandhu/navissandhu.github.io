@@ -1,0 +1,238 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const tco = [
+  { opt: 'A. Status-quo diesel', capex: '₹0.75 Cr', opex: '₹1.14 Cr', perBus: '₹1.89 Cr', fleet: '₹726 Cr', vs: '—' },
+  { opt: 'B. E-bus outright', capex: '₹1.55 Cr', opex: '₹0.28 Cr', perBus: '₹1.83 Cr', fleet: '₹700 Cr', vs: '+₹27 Cr' },
+  { opt: 'C. E-bus + subsidy (₹24/km)', capex: '₹1.55 Cr (grant ₹0)', opex: '₹0.00 Cr', perBus: '₹1.55 Cr', fleet: '₹594 Cr', vs: '+₹132 Cr' },
+];
+---
+
+<Layout
+  title="CTU-EV — electrifying Chandigarh's city buses"
+  description="Independent techno-economic study of converting CTU's Chandigarh city bus fleet to battery-electric buses under two accounting lenses: agency fuel ledger and well-to-wheel."
+>
+  <div class="article-head">
+    <div class="wrap read">
+      <p class="eyebrow">Independent modelling study · Public transport electrification</p>
+      <h1>CTU-EV: electrifying Chandigarh's city buses</h1>
+      <p class="lede">
+        What would it cost, save and emit if Chandigarh's city bus fleet converted 100% from diesel
+        to battery-electric buses — and is the transition feasible and fiscally fundable? The study
+        reports two lenses, never summed: what the agency pays, and what the energy chain emits.
+      </p>
+      <p class="meta">
+        Independent modelling study · CTU city buses, Chandigarh city only ·
+        every figure tagged as sourced or modelled · noise in dB(A) only, never monetised
+      </p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="stat-row">
+        <div class="stat"><b>₹44.23 Cr</b><span>Agency fuel-ledger saving per year</span></div>
+        <div class="stat"><b>+43.9%</b><span>WTW CO₂ at grid EF 0.710 (break-even 0.493)</span></div>
+        <div class="stat"><b>270.7 t</b><span>CO avoided per year (tailpipe, CO in scope)</span></div>
+        <div class="stat"><b>77</b><span>Chargers at 240 kW (14.1–18.5 MW depot load)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="doc">
+        <article class="doc-main prose">
+          <h2>The question</h2>
+          <p>
+            Chandigarh's own EV Policy already makes new city bus procurement electric-only. The
+            open question is not <em>whether</em>, but <em>how fast and under what funding</em>. This
+            study quantifies the total environmental, economic (agency) and strategic benefit of
+            converting CTU's city buses to battery-electric vehicles — and tests whether the
+            transition is physically feasible and fiscally fundable.
+          </p>
+          <p>
+            Scope is CTU city buses in Chandigarh city only; interstate and intercity services are
+            excluded. Fleet counts differ across public sources (a band of 435–448 city buses, with
+            652 buses in total per the ASRTU 2023 handbook, of which 572 diesel, 0 CNG and 80
+            e-buses), so everything scales from one master input — <strong>69,000 bus-km/day</strong>
+            (modelled, with a 50,000–120,000 range) — rather than from a contested fleet count.
+          </p>
+
+          <h2>Method: two lenses, never summed</h2>
+          <p>
+            Every figure is traceable to a page-cited public source or a validated model run, and is
+            tagged as sourced or modelled. Two accounting lenses are reported side by side:
+          </p>
+          <ul>
+            <li><strong>Agency fuel-ledger lens</strong> — what CTU actually pays: diesel at the depot and electricity at the meter. It is indifferent to the grid.</li>
+            <li><strong>Academic well-to-wheel lens</strong> — what the energy chain emits, adding the upstream fuel chain and power generation, at the CEA grid emission factor of 0.710 kg CO₂/kWh.</li>
+          </ul>
+          <p>
+            The two lenses are never added or averaged: they answer different questions. Noise is
+            reported strictly as dB(A) against notified and WHO thresholds, with no rupee value
+            attached.
+          </p>
+
+          <h2>The central finding, in one line</h2>
+          <blockquote>
+            At today's grid the agency ledger reports ₹44.23 Cr/yr saved and the well-to-wheel lens
+            reports 8,911 t CO₂/yr added, and both are correct within their boundaries.
+          </blockquote>
+          <p>
+            What reconciles them is physical, not accounting: below a grid emission factor of
+            <strong>0.493</strong> the well-to-wheel lens turns positive too. The honest summary is
+            an economic win and a carbon loss today, and a win on both axes as the grid
+            decarbonises — the bus decision and the grid decision are inseparable.
+          </p>
+
+          <h2>The five findings</h2>
+
+          <h3>1. Cash — agency fuel-ledger lens</h3>
+          <p>
+            <strong>₹44.23 Cr/yr saved</strong> (₹17.56/km: ₹23.12 for diesel against ₹5.56 for the
+            e-bus). Ranges that move it: ₹32.1–76.9 Cr/yr across the bus-km master input, and
+            ₹38.1–64.1 Cr/yr across a diesel price of ₹80–120/L. On top of the operating saving,
+            PM-eBus Sewa's ₹24/km operating support is worth a separate ₹60.44 Cr/yr credit line —
+            bringing the cash-in view to ₹104.68 Cr/yr if captured under a GCC.
+          </p>
+
+          <h3>2. Carbon — well-to-wheel lens</h3>
+          <p>
+            At the CEA grid factor of 0.710 the conversion is <strong>+43.9% worse</strong>: 29,218
+            against 20,307 t CO₂/yr, i.e. 8,911 t added rather than avoided. Across earlier CEA
+            vintages (0.716–0.727) the penalty widens to +45.1% to +47.3%; at an illustrative 0.400
+            it becomes −18.9% (3,846 t/yr avoided). Break-even: <strong>EF 0.493</strong>.
+          </p>
+
+          <h3>3. Local air quality — tailpipe lens</h3>
+          <p>
+            Full conversion avoids <strong>270.7 t/yr CO</strong> (the pollutant newer diesel norms
+            barely touch — BS-IV and BS-VI type-approval CO limits are essentially identical),
+            <strong>172.3 t/yr NOx</strong> (band 16.4–328.3 t across the unresolved BS-VI share)
+            and <strong>1.18 t/yr exhaust PM</strong> (band 0.68–1.69 t). This is city tailpipe only;
+            power-plant pollutants sit outside this boundary.
+          </p>
+
+          <h3>4. Depot power — the feasibility risk</h3>
+          <p>
+            The charging load is <strong>14.1 MW</strong> (average over an assumed 8-hour window) to
+            <strong>18.5 MW</strong> (charger nameplate) peak, with 77 chargers at 240 kW implying
+            15–19 × 1,000 kVA transformers. These are modelled figures: a depot electrical site
+            survey is required before any charging sanction. The stress case (120,000 km/day) reaches
+            24.5–32.2 MW.
+          </p>
+
+          <h3>5. Agency economics — 12-year TCO</h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th>Option (12-year horizon, 8% real discount)</th><th>Capex / bus</th><th>Opex NPV</th><th>Total / bus</th><th>Fleet NPV</th><th>vs A</th></tr>
+              </thead>
+              <tbody>
+                {tco.map((t) => (
+                  <tr>
+                    <td>{t.opt}</td>
+                    <td style="font-variant-numeric:tabular-nums;white-space:nowrap">{t.capex}</td>
+                    <td style="font-variant-numeric:tabular-nums;white-space:nowrap">{t.opex}</td>
+                    <td style="font-variant-numeric:tabular-nums;white-space:nowrap">{t.perBus}</td>
+                    <td style="font-variant-numeric:tabular-nums;white-space:nowrap">{t.fleet}</td>
+                    <td style="font-variant-numeric:tabular-nums;white-space:nowrap">{t.vs}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Simple payback of the outright e-bus (B) over diesel (A) is <strong>6.9 years</strong>.
+            On a 10-year horizon the discounted ordering inverts — A ₹1.77 Cr/bus against B
+            ₹1.79 Cr/bus — so B's advantage holds over the full 12-year concession period; the
+            subsidised option (C) leads on every horizon. Capex seeds scale the TCO linearly until
+            tender prices arrive, and the farebox is assumed unchanged, so the operating delta is
+            pure agency saving.
+          </p>
+
+          <h2>Noise and community value</h2>
+          <p>
+            On a same-study drive-by pair, a diesel bus measures 75.6 dB(A) at 30 km/h and 75.4 at
+            40 km/h; the e-bus 67.3 and 70.0 — a structural reduction of <strong>8.3 dB(A) at 30
+            km/h</strong> and 5.4 dB(A) at 40 km/h. Levels are read against CPCB and WHO guidance
+            and reported without a monetary valuation. Quiet is not the same as unsafe: an Acoustic
+            Vehicle Alerting System (AVAS) is still required at low speed.
+          </p>
+
+          <h2>Method and assurance</h2>
+          <p>
+            The deliverable is a decision-grade package: a research report (≈14,700 words, 210
+            citations drawn from 47 sources), a validated calculation model whose 8 internal
+            assertions cover unit consistency and boundary rules, a Streamlit dashboard exposing
+            every input, and a stakeholder decision brief written in a government register. An
+            independent adversarial QA pass recomputed five headline values (worst deviation 0.43%)
+            and checked 55 citations; it flagged six citation and three consistency defects, all of
+            which were fixed and re-verified before the numbers were published here.
+          </p>
+
+          <h2>Limits</h2>
+          <ul>
+            <li>Depot electrical capacity, the BS-IV/BS-VI fleet split, capex seeds, maintenance and battery replacement are modelled or left open; each caveat is disclosed in the report and dashboard.</li>
+            <li>Several public sources disagree (fleet size, depot-wise accounts, fuel share); conflicts are logged rather than silently resolved.</li>
+            <li>City-level aggregate only; no geospatial or route-level analysis, and no tender or procurement design.</li>
+            <li>Policy facts are date-stamped and should be re-verified before circulation.</li>
+          </ul>
+
+          <h2>What I took from it</h2>
+          <p>
+            <strong>A dual-lens study is harder to misquote.</strong> The tempting headline —
+            "electrification cuts emissions" — would have been false on today's grid. Stating the
+            economic win and the well-to-wheel loss together, with the grid break-even attached,
+            produces a conclusion a decision-maker can actually act on: proceed subsidy-first, and
+            treat the grid as part of the same decision.
+          </p>
+
+          <div class="note">
+            Independent analysis built from public sources (CTU and Chandigarh Administration
+            documents, CEA, PPAC, MoRTH/MoHUA, PIB, CAG and peer-reviewed literature). Every figure
+            is tagged as sourced or modelled; the model, report and dashboard are reproducible.
+          </div>
+        </article>
+
+        <aside class="rail">
+          <div class="mini-stats">
+            <div><b>₹44.23 Cr</b><span>Agency saving per year</span></div>
+            <div><b>+43.9%</b><span>WTW CO₂ at EF 0.710</span></div>
+            <div><b>0.493</b><span>Grid EF break-even</span></div>
+          </div>
+
+          <div class="kv">
+            <h4>Type</h4>
+            <span>Independent techno-economic study</span>
+          </div>
+          <div class="kv">
+            <h4>Scope</h4>
+            <span>CTU city buses, Chandigarh city</span>
+          </div>
+          <div class="kv">
+            <h4>Master input</h4>
+            <span>69,000 bus-km/day (modelled; range 50,000–120,000)</span>
+          </div>
+          <div class="kv">
+            <h4>Key parameters</h4>
+            <span>Grid EF 0.710 kg CO₂/kWh · diesel ₹89.47/L (Chandigarh, 1 Jul 2026) · energy intensity 1.25 kWh/km (modelled)</span>
+          </div>
+          <div class="kv">
+            <h4>Built with</h4>
+            <span>Python validated model · Streamlit dashboard · research report · decision brief</span>
+          </div>
+          <div class="kv">
+            <h4>Assurance</h4>
+            <span>Independent QA: recompute 5/5, 55 citation checks, defects fixed and re-verified</span>
+          </div>
+
+          <div class="kv">
+            <a href="/work">← All work</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</Layout>
