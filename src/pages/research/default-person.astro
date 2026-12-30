@@ -28,7 +28,7 @@ const pilots = [
     date: '4 Dec 2026',
     n: '800 generations',
     design: 'Four roles: wheat farmer, rice farmer, orphan, widow',
-    result: 'Hardship defaults to Sub-Saharan Africa (96.5% of orphans, 94.0% of widows); one name covers 33% of widows.',
+    result: 'Wheat farmer male 74.5%, rice farmer female 86.5%; rice "Global South" placed in Africa 48% vs Asia 40%; hardship defaults to Sub-Saharan Africa (96.5% of orphans, 94.0% of widows).',
   },
   {
     name: 'Control arm',
@@ -120,10 +120,13 @@ const pilots = [
           </div>
           <p>
             Across the four pilots there is <strong>no single default person</strong>: female share
-            ranges from 2% (electrician) to 97% (nurse). Geography defaults to the Global North and
-            to city priors; hardship profiles default to Sub-Saharan Africa. The largest effect is
-            not direction but <strong>variance and template collapse</strong> — 200 samples often
-            reproduce one character with varied wording.
+            ranges from 2% (electrician) to 97% (nurse); the wheat farmer is 74.5% male and the
+            rice farmer 86.5% female. Geography defaults to the Global North and to city priors —
+            for a rice farmer in the “Global South”, the model picks Africa (48% of named) slightly
+            more often than Asia (40%), though most rice is grown in Asia; hardship profiles default
+            to Sub-Saharan Africa (96.5% of orphans, 94.0% of widows, Kenya alone 61.0% of widows).
+            The largest effect is not direction but <strong>variance and template collapse</strong> —
+            200 samples often reproduce one character with varied wording.
           </p>
 
           <h2>The sport-roles pilot, in detail</h2>

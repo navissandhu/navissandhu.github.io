@@ -55,9 +55,16 @@ import Layout from '../../layouts/Layout.astro';
       because those standards are recommendation-level and unverified.
     </p>
     <p>
-      Eight instruments were assessed; seven were scored. ISO/IEC 42001 is excluded from scoring —
+      Seven instruments were scored (eight assessed). ISO/IEC 42001 is excluded from scoring —
       the standard is paywalled, no lawful text exists in the evidence set, and its control
       numbering could not be verified.
+    </p>
+    <p>
+      Clause retrieval and extraction were agent-assisted: LLM agents retrieved candidate clauses
+      and mapped them to an incident-derived root-cause taxonomy. I defined the twelve technical
+      and eight normative dimensions, the scoring rubric and the enforceability cap, reviewed the
+      extracted evidence, and assigned the final scores. Each scored cell rests on a recorded
+      clause anchor or a documented absence check against the archived source text.
     </p>
 
     <h2>Operational ranking</h2>
@@ -99,10 +106,12 @@ import Layout from '../../layouts/Layout.astro';
       The two are routinely conflated in policy debate. This study separates them. A framework gap is
       a control that no instrument names. An implementation gap is a control that an instrument names
       and an organisation does not operate. All seven scored frameworks address human oversight at
-      some level, but only the EU AI Act makes it enforceable (4) — and in the incident examined
-      here none of those mechanisms activated, because the SIEM/SOAR alert taxonomy had no category
-      for autonomous AI lateral movement. Most public post-mortems describe the second and attribute
-      it to the first.
+      some level, but only the EU AI Act makes it enforceable (4) — and most name human-in-the-loop
+      review without saying when it must be invoked or how much scrutiny is enough. In the OpenAI
+      agents → Hugging Face breach and the AIXBT compromise, approval gates and escalation triggers
+      existed in policy but not in production; in the former, the SIEM/SOAR alert taxonomy had no
+      category for autonomous AI lateral movement. Most public post-mortems describe the second and
+      attribute it to the first.
     </p>
 
     <h3>3. The unregulated memory layer</h3>
@@ -124,7 +133,10 @@ import Layout from '../../layouts/Layout.astro';
     <p>
       Where a control attaches to a risk classification rather than to a capability, the incentive is
       to reclassify. The EU's research exemption is the clearest example: a legitimate provision that
-      creates a boundary worth arguing about, in exactly the systems that matter most.
+      creates a boundary worth arguing about, in exactly the systems that matter most. The Whisper
+      clinical-transcription case shows the same logic on the product side: marketed as
+      administrative documentation, it escaped medical-device regulation and the harm happened
+      inside a regime that already covered it.
     </p>
 
     <h3>6. Complementarity, not substitution</h3>
@@ -160,8 +172,11 @@ import Layout from '../../layouts/Layout.astro';
       and press-reported mainnet reproduction), not five in-the-wild breaches. The sample is small,
       chosen for severity and documentation quality rather than statistical representativeness.
       Clause scoring requires judgement; the rubric and per-incident scorecards are published so
-      that the judgement can be contested. ISO/IEC 42001 is excluded rather than judged. Frameworks
-      revised after the study window are scored as of their version in scope.
+      that the judgement can be contested. Clause retrieval and extraction were agent-assisted;
+      mis-retrieval or extraction error is possible, which is why each scored cell rests on a
+      recorded clause anchor or a documented absence check against the archived source text.
+      ISO/IEC 42001 is excluded rather than judged. Frameworks revised after the study window are
+      scored as of their version in scope.
     </p>
 
     <div class="note">
